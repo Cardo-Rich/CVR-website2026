@@ -21,7 +21,7 @@ export type HomePhotoKey = keyof typeof homePhotos;
 
 // Photo library imported from the previous cardorentals.com site (owner-
 // provided, July 2026). Not all are placed yet — pull from here when a
-// section needs imagery. Recompressed to ≤2400px / q80 on import.
+// section needs imagery. Recompressed to ≤1600px wide / q82 (Nov 2026).
 export const photoLibrary = {
   // Real Cardo oceanfront property shots
   'oceanfront-living-dining': '/assets/photos/oceanfront-living-dining.jpg',   // beachfront great room, dining + ocean view
