@@ -45,7 +45,7 @@ Starter ideas from `docs/seo-aeo-strategy.md` and gaps in the current Journal
 | Asked | For post date | Question | Answer |
 |---|---|---|---|
 | Nov 9 | Wed Nov 11 | Any anonymized owner story about selling/buying a home and the STRO license not transferring? | No answer; published from city rules alone |
-| Nov 23 | Any day (site fix) | Which guest review count is current: 2,000+ (site default description, Organization schema) or 3,500+ (/reviews)? | |
+| Nov 23 | Any day (site fix) | Which guest review count is current: 2,000+ (site default description, Organization schema) or 3,500+ (/reviews)? | Rich, Nov 30: 3,500+. Update the 2,000+ mentions (Base.astro default description, Organization schema) as the next daily fix. |
 
 ## Audit findings (top first)
 
