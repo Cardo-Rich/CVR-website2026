@@ -34,6 +34,7 @@ Starter ideas from `docs/seo-aeo-strategy.md` and gaps in the current Journal
 - Owner: Oceanside, Carlsbad, Encinitas, Del Mar rules (one short page each; Coronado scheduled Dec 7)
 - Guest: Neighborhood guide for North Park (Ocean Beach published Nov 27, Point Loma scheduled Dec 4)
 - Small follow-up: link the dog post's Dog Beach section to the Ocean Beach guide on a refresh day.
+- Owner: Who files and pays San Diego TOT when a manager runs your rental (the City Treasurer now has management companies remit for all managed homes under one PM TOT certificate on a summary return, per a Nov 19, 2026 Treasurer notice in Rich's inbox). Verify every detail on sandiego.gov public pages first; no Cardo account details.
 - Owner: Airbnb's new house rules policy (7 standard rules, the rest move to "Additional rules"; effective Nov 20, 2026 per a Guesty notice in Slack): what owners should change. Verify every detail against Airbnb's own help pages first.
 
 ## Notes
@@ -45,12 +46,13 @@ Starter ideas from `docs/seo-aeo-strategy.md` and gaps in the current Journal
 | Asked | For post date | Question | Answer |
 |---|---|---|---|
 | Nov 9 | Wed Nov 11 | Any anonymized owner story about selling/buying a home and the STRO license not transferring? | No answer; published from city rules alone |
-| Nov 23 | Any day (site fix) | Which guest review count is current: 2,000+ (site default description, Organization schema) or 3,500+ (/reviews)? | Rich, Nov 30: 3,500+. Update the 2,000+ mentions (Base.astro default description, Organization schema) as the next daily fix. |
+| Nov 23 | Any day (site fix) | Which guest review count is current: 2,000+ (site default description, Organization schema) or 3,500+ (/reviews)? | Rich, Nov 30: 3,500+. Done Dec 1 (PR #106). |
 
 ## Audit findings (top first)
 
 From a first look on Nov 8, 2026 (re-checked Nov 9):
 
+- Done Dec 1: sitewide default meta description and LocalBusiness schema description said 2,000+ reviews; now 3,500+ per Rich, and the default description trimmed 167 to 155 chars (PR #106, checked on preview). No other 2,000+ review mentions in src. Next candidates: Journal dateModified field; imported Unsplash originals without a size suffix (check usage).
 - Done Nov 30: the 15 photos in public/assets/photos wider than 1600px (homepage photo library in src/data/home.ts, used by homepage sections, owners case studies and property cards) resized to 1600px, q82 progressive, 6.2 MB to 4.1 MB (estate-hacienda-pool 713 to 397 KB) (PR #105, checked on preview). Next candidates: Journal dateModified field; imported Unsplash originals without a size suffix (check usage); review count once Rich answers.
 - Done Nov 29: hero images on /owners/switch, /owners/san-diego-stro-license, /owners/management-fees and /owners/best-vacation-rental-management-san-diego were 2.3 to 5.1 MB Unsplash originals; now the existing -1600 variants (277 to 505 KB), about 13.1 MB less across the four pages (PR #103, checked on preview). The originals stay in public/ (src/data/site.ts cases/neighborhoods lists still name them but nothing imports those lists). Next CWV candidates: estate-hacienda-pool (730 KB), home-modern-exterior-dusk (676 KB), villa-tropical-courtyard-pool (629 KB) on the homepage; Journal dateModified field; review count once Rich answers.
 - Done Nov 28: the seven designs-*.jpg photos (homepage design cards, guest-stay strip, case-study heroes) resized 2048 to 1600px and recompressed, 2.6 MB to 1.7 MB total (PR #102, checked on preview). Homepage images all lazy-load except the logo; robots.txt and Organization sameAs fine. Next CWV candidates: other 400 to 730 KB photos in public/assets/photos (estate-hacienda-pool, home-modern-exterior-dusk, villa-tropical-courtyard-pool) where used; Journal dateModified field; review count once Rich answers.
