@@ -5,7 +5,7 @@ add ideas, or strike ones he does not want.
 
 ## Audience balance (last 10 posts)
 
-Owner: 5 · Guest: 5 (autopilot posts since Nov 9; target roughly 50/50)
+Owner: 5 · Guest: 6 (autopilot posts since Nov 9; target roughly 50/50)
 
 ## Upcoming posts
 
@@ -21,9 +21,10 @@ Owner: 5 · Guest: 5 (autopilot posts since Nov 9; target roughly 50/50)
 | Wed Nov 25 | Does hiring a manager affect the short-term rental tax loophole? (IRS material participation tests; primary sources only) | Owner | No | Published (/blog/does-hiring-a-property-manager-affect-the-short-term-rental-tax-loophole) |
 | Fri Nov 27 | Ocean Beach neighborhood guide for visitors (pier, Newport Ave, dog beach link, where to eat; verify hours) | Guest | No | Published (/blog/ocean-beach-san-diego-visitor-guide) |
 | Mon Nov 30 | How owners should hear about repairs: work orders, photos and closing the loop (general; no names, homes or vendors) | Owner | No | Published (/blog/how-a-property-manager-should-report-repairs-to-owners) |
-| Wed Dec 2 | How to spot a fake booking message or payment link before a San Diego stay (general; verify against Airbnb and FTC pages; no names, no platform blame) | Guest | No | Planned |
+| Wed Dec 2 | How to spot a fake booking message or payment link before a San Diego stay (general; verify against Airbnb and FTC pages; no names, no platform blame) | Guest | No | Published (/blog/how-to-spot-a-fake-vacation-rental-booking-message) |
 | Fri Dec 4 | Point Loma visitor guide (Cabrillo, Liberty Station, Shelter Island; verify hours with NPS and venue sites) | Guest | No | Planned |
 | Mon Dec 7 | Coronado short-term rental rules for owners (minimum stay, permits, TOT; primary sources only: coronado.ca.us, municipal code) | Owner | No | Planned |
+| Wed Dec 9 | Who files and pays San Diego TOT when a manager runs your rental (verify every detail on sandiego.gov public pages; no Cardo account details) | Owner | No | Planned |
 
 ## Backlog
 
@@ -33,8 +34,8 @@ Starter ideas from `docs/seo-aeo-strategy.md` and gaps in the current Journal
 - Owner: San Diego revenue benchmarks by neighborhood, 2026
 - Owner: Oceanside, Carlsbad, Encinitas, Del Mar rules (one short page each; Coronado scheduled Dec 7)
 - Guest: Neighborhood guide for North Park (Ocean Beach published Nov 27, Point Loma scheduled Dec 4)
-- Small follow-up: link the dog post's Dog Beach section to the Ocean Beach guide on a refresh day.
-- Owner: Who files and pays San Diego TOT when a manager runs your rental (the City Treasurer now has management companies remit for all managed homes under one PM TOT certificate on a summary return, per a Nov 19, 2026 Treasurer notice in Rich's inbox). Verify every detail on sandiego.gov public pages first; no Cardo account details.
+- Done Dec 2 (PR #108): the dog post's Dog Beach section now links to the Ocean Beach guide.
+- Scheduled Wed Dec 9: Who files and pays San Diego TOT when a manager runs your rental (the City Treasurer now has management companies remit for all managed homes under one PM TOT certificate on a summary return, per a Nov 19, 2026 Treasurer notice in Rich's inbox). Verify every detail on sandiego.gov public pages first; no Cardo account details.
 - Owner: Airbnb's new house rules policy (7 standard rules, the rest move to "Additional rules"; effective Nov 20, 2026 per a Guesty notice in Slack): what owners should change. Verify every detail against Airbnb's own help pages first.
 
 ## Notes
@@ -52,6 +53,7 @@ Starter ideas from `docs/seo-aeo-strategy.md` and gaps in the current Journal
 
 From a first look on Nov 8, 2026 (re-checked Nov 9):
 
+- Done Dec 2: three Journal posts had no inbound links from other posts (Ocean Beach guide, Mission Beach Tier 4, repair reporting); each now linked in context from the dog post, the STRO/TOT compliance post and the turnovers post; also fixed a missing space in the turnovers post's /reviews anchor (PR #108). Still no inbound post links: why-del-mars-racing-season-changes-your-pricing and the six case-study posts (case studies are linked from /case-studies). Checked: the unsized Unsplash originals (2.3 to 7.6 MB) are only named in src/data/site.ts lists nothing imports; heaviest in-use images are three 565 to 915 KB -1600 Unsplash files (Carlsbad hero, two Journal heroes), already about q85, so recompression saves little. Next candidates: Journal dateModified field; inbound link for the Del Mar racing post.
 - Done Dec 1: sitewide default meta description and LocalBusiness schema description said 2,000+ reviews; now 3,500+ per Rich, and the default description trimmed 167 to 155 chars (PR #106, checked on preview). No other 2,000+ review mentions in src. Next candidates: Journal dateModified field; imported Unsplash originals without a size suffix (check usage).
 - Done Nov 30: the 15 photos in public/assets/photos wider than 1600px (homepage photo library in src/data/home.ts, used by homepage sections, owners case studies and property cards) resized to 1600px, q82 progressive, 6.2 MB to 4.1 MB (estate-hacienda-pool 713 to 397 KB) (PR #105, checked on preview). Next candidates: Journal dateModified field; imported Unsplash originals without a size suffix (check usage); review count once Rich answers.
 - Done Nov 29: hero images on /owners/switch, /owners/san-diego-stro-license, /owners/management-fees and /owners/best-vacation-rental-management-san-diego were 2.3 to 5.1 MB Unsplash originals; now the existing -1600 variants (277 to 505 KB), about 13.1 MB less across the four pages (PR #103, checked on preview). The originals stay in public/ (src/data/site.ts cases/neighborhoods lists still name them but nothing imports those lists). Next CWV candidates: estate-hacienda-pool (730 KB), home-modern-exterior-dusk (676 KB), villa-tropical-courtyard-pool (629 KB) on the homepage; Journal dateModified field; review count once Rich answers.
