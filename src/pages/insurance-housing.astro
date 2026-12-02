@@ -190,7 +190,7 @@ const faqSchema = JSON.stringify({
           temporary residence, extra transportation to work or school, and moving and storage among
           the covered costs, and says policyholders are entitled to the same standard of living
           they had before the loss
-          (<a class="inline" href="https://www.insurance.ca.gov/01-consumers/140-catastrophes/toptentips_wildfireclaimants.cfm" target="_blank" rel="noopener">CDI tips for wildfire claimants</a>,
+          (<a class="inline" href="https://www.insurance.ca.gov/01-consumers/140-catastrophes/toptentips_wildfireclaimants.cfm" target="_blank" rel="noopener">CDI tips for wildfire claimants</a>,{' '}
           <a class="inline" href="https://www.insurance.ca.gov/01-consumers/105-type/95-guides/03-res/res-prop-claim.cfm" target="_blank" rel="noopener">CDI residential claims guide</a>).
         </p>
         <p>
@@ -215,11 +215,10 @@ const faqSchema = JSON.stringify({
         <h2>Homes across the San Diego coast.</h2>
         <p>
           Families often want to stay near their children's schools and their own neighborhood.
-          Tell us the area that matters and we will check what is available there. Our homes are in
+          Tell us the area that matters and we will check what is available there. Our homes are in{' '}
           {neighborhoods.map((n, i) => (
             <>{i > 0 && (i === neighborhoods.length - 1 ? ' and ' : ', ')}<a class="inline" href={n.href}>{n.name}</a></>
-          ))},
-          among other San Diego neighborhoods.
+          ))}, among other San Diego neighborhoods.
         </p>
       </div>
     </section>
