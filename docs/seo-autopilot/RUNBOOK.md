@@ -10,9 +10,9 @@ this file to change how the job behaves; the job reads it fresh each run.
   Rich gets a Slack recap after the fact. This is the one exception to the
   "do not merge until Rich approves" and "sessions never publish" rules in
   CLAUDE.md, and it covers only this job.
-- **Pace:** 3 new posts a week, Monday, Wednesday, Friday. Every day
-  (including post days) also ships one SEO audit fix or improvement. Tuesday,
-  Thursday, Saturday and Sunday may refresh an older post instead of a code fix
+- **Pace (Rich, Dec 2, 2026):** 2 new posts a week, Monday and Thursday.
+  Every day (including post days) also ships one SEO audit fix or
+  improvement. The other days may refresh an older post instead of a code fix
   when that is the higher-value move.
 - **Audience:** roughly 50/50 owners and guests, tracked in `calendar.md`.
   Owner posts aim at management leads (free earning estimate, /owners pages).
@@ -86,7 +86,7 @@ the backlog in `calendar.md`:
    update the backlog. Mark which ideas need Rich's input.
 3. **Plan ahead:** make sure the next 3 post days have a topic in
    `calendar.md`, balancing owner/guest. Send any 2-day-ahead questions.
-4. **If today is a post day (Mon/Wed/Fri), write the post** (see "Writing a
+4. **If today is a post day (Mon/Thu), write the post** (see "Writing a
    post"). Commit to a branch, open a PR, wait for the `pr-preview.yml` check
    to go green, then squash-merge. The `journal-publish.yml` workflow
    publishes it and rebuilds the live site. Confirm the live URL returns 200
@@ -119,15 +119,34 @@ the backlog in `calendar.md`:
   a list or a paragraph for a point, not both. After drafting, cut about a
   third before committing. Depth over length: San Diego specifics, real
   numbers with sources, no filler.
-- AEO shape: question-style H2s, a 40–80 word direct answer right under each,
-  then detail. Visible "As of {Month Year}" for anything time-sensitive.
+- **Shape (Rich, Dec 2, 2026, modeled on Quo's blog):** help first, then
+  show how Cardo solves it.
+  1. Lede: the problem in plain terms. Where it fits naturally, link a
+     relevant Cardo service or feature here or in the first section (free
+     earning estimate, owner portal, a /neighborhoods page, booking direct,
+     /owners/switch). Only when it helps the reader; never force one in.
+  2. Key takeaways box right after the lede for owner guides and longer
+     guest posts: 3 or 4 one-line points, plain, no new facts.
+  3. Question-style H2s (they become the table of contents), each with a
+     40–80 word direct answer right under it, then detail.
+  4. A "How Cardo handles this" callout or section near the end: factual,
+     what Cardo actually does (only what the site already says or Rich
+     confirmed), with a link to the matching page. Not a sales pitch, and it
+     does not replace the page's built-in CTA.
+  5. Visible "As of {Month Year}" for anything time-sensitive.
+- The article page adds the table of contents, the sidebar CTA, "Summarize
+  with AI" and share links on its own; the post JSON never includes them.
 - 3+ internal links (`<a class='inline'>`): at least one to a related
   Journal post and one to a money page (/owners#estimate, /owners/switch,
   /owners/management-fees, a /neighborhoods page, or booking.cardorentals.com
   for guest posts). Add a link back to the new post from one related older
   post when it helps (that counts as a separate small change, not the fix).
-- Body vocabulary: `<p class='lede'>`, `<h2>`, `<h3>`, `<ul>`,
-  `<blockquote>`, `<div class='callout'><p class='eyebrow'>…</p><p>…</p></div>`.
+- Body vocabulary: `<p class='lede'>`, `<h2>`, `<h3>`, `<ul>`, `<ol>`,
+  `<blockquote>`, and these boxes (use 1 to 3 per post, not more):
+  - `<div class='takeaways'><p class='eyebrow'>Key takeaways</p><ul>…</ul></div>`
+  - `<div class='callout'><p class='eyebrow'>As of December 2026</p><p>…</p></div>` (fact box)
+  - `<div class='callout callout--tip'><p class='eyebrow'>Tip</p><p>…</p></div>` (practical advice)
+  - `<div class='callout callout--cardo'><p class='eyebrow'>How Cardo handles this</p><p>…</p></div>`
 - Copy rules from CLAUDE.md always apply: journalist voice for owner posts
   (warmer for guest posts), no em dashes, never "luxury", "Vrbo" casing,
   "up to 32%" performance claim only, no catch phrases. Never invent stats,
@@ -171,10 +190,10 @@ you" and fix the next item instead.
 ## Recap format (Slack mrkdwn)
 
 ```
-*SEO autopilot, Mon Nov 9*
+*SEO autopilot, Mon Dec 7*
 📝 *New post:* <url|Title> (owner/guest)
 🔧 *Fix:* one plain sentence on what changed and why it matters
-❓ *Need from you by Wed:* question (or "nothing")
+❓ *Need from you by Thu:* question (or "nothing")
 ⏭️ *Pushed ahead without input:* only if it happened
 ⚠️ *Needs you:* only for off-limits findings or failures
 ```

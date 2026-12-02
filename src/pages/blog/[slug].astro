@@ -37,7 +37,9 @@ const cta = { label: 'Free estimate', href: '/owners#estimate' };
 // so does any guest category (Surf & sand, Food & drink, Family adventures),
 // so new guest posts that are not pinned to the home page still get the
 // booking CTA.
-const guestCategories = categoryGroups['Explore like a local'] || [];
+// "Explore like a local" itself is a guest category too: the autopilot's
+// guest guides use it directly.
+const guestCategories = ['Explore like a local', ...(categoryGroups['Explore like a local'] || [])];
 const isGuestGuide = a.showOnHome === true || guestCategories.includes(a.category);
 
 // Structured data (BlogPosting) so search engines and AI answer engines can
