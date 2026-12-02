@@ -3,7 +3,7 @@
 // HighLevel CRM as a tagged contact + note — and, for cost-seg, an opportunity in
 // a named pipeline — and a notification email is sent so nothing gets forgotten.
 import type { GhlConfig } from './ghl.js';
-import { upsertContact, addNote, findPipeline, createOpportunity, smsConsentTags, smsConsentNote } from './ghl.js';
+import { upsertContact, websiteMessageField, addNote, findPipeline, createOpportunity, smsConsentTags, smsConsentNote } from './ghl.js';
 import type { SmsConsentInput } from './ghl.js';
 import { emailShell, escHtml } from './email.js';
 
@@ -76,7 +76,10 @@ export async function handleLead(cfg: GhlConfig, sendEmail: SendEmail, input: Le
   if (cfg.token() && cfg.locationId()) {
     try {
       const tags = [...meta.tags, ...smsConsentTags(input.sms)];
-      const contactId = await upsertContact(cfg, { firstName, lastName, email, phone, source: meta.source, tags });
+      // Message also goes on the contact itself so HighLevel notification emails can show it.
+      const msgFieldId = message ? await websiteMessageField(cfg).catch((e) => { console.error('message field lookup failed', e); return null; }) : null;
+      const customFields = msgFieldId ? [{ id: msgFieldId, field_value: message }] : undefined;
+      const contactId = await upsertContact(cfg, { firstName, lastName, email, phone, source: meta.source, tags, customFields });
       await addNote(cfg, contactId, noteText).catch((e) => console.error('lead note failed', e));
       const consentNote = smsConsentNote(input.sms, phone);
       if (consentNote) await addNote(cfg, contactId, consentNote).catch((e) => console.error('consent note failed', e));
