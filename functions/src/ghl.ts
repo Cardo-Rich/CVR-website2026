@@ -163,6 +163,7 @@ export async function addNote(cfg: GhlConfig, contactId: string, text: string): 
 export interface LeadContactInput {
   firstName?: string; lastName?: string; email?: string; phone?: string;
   source?: string; tags?: string[];
+  customFields?: Array<{ id: string; field_value: string }>;
 }
 // Upsert a contact (idempotent by email/phone) with a source + tags. No appointment.
 export async function upsertContact(cfg: GhlConfig, input: LeadContactInput): Promise<string> {
@@ -175,11 +176,36 @@ export async function upsertContact(cfg: GhlConfig, input: LeadContactInput): Pr
     source: input.source || 'Website',
   };
   if (input.tags && input.tags.length) body.tags = input.tags;
+  if (input.customFields && input.customFields.length) body.customFields = input.customFields;
   const r = await fetch(`${BASE}/contacts/upsert`, { method: 'POST', headers: headers(cfg, '2021-07-28'), body: JSON.stringify(body) });
   if (!r.ok) throw new Error(`GHL contact upsert ${r.status}: ${await r.text()}`);
   const j = (await r.json()) as { contact?: { id?: string }; id?: string };
   const id = j.contact?.id || j.id;
   if (!id) throw new Error('GHL upsert returned no contact id');
+  return id;
+}
+
+// The visitor's form message, stored on the contact (not only in a note) so
+// HighLevel workflow emails can include it via the {{contact.website_message}}
+// merge field. Created in HighLevel on first use; the id is cached per instance.
+export const WEBSITE_MESSAGE_FIELD = 'Website Message';
+let websiteMessageFieldId: string | null = null;
+export async function websiteMessageField(cfg: GhlConfig): Promise<string> {
+  if (websiteMessageFieldId) return websiteMessageFieldId;
+  const url = `${BASE}/locations/${encodeURIComponent(cfg.locationId())}/customFields`;
+  const r = await fetch(`${url}?model=contact`, { headers: headers(cfg, '2021-07-28') });
+  if (!r.ok) throw new Error(`GHL custom fields ${r.status}: ${await r.text()}`);
+  const j = (await r.json()) as { customFields?: Array<{ id: string; name?: string }> };
+  const want = WEBSITE_MESSAGE_FIELD.toLowerCase();
+  let id = (j.customFields || []).find((f) => (f.name || '').trim().toLowerCase() === want)?.id;
+  if (!id) {
+    const c = await fetch(url, { method: 'POST', headers: headers(cfg, '2021-07-28'), body: JSON.stringify({ name: WEBSITE_MESSAGE_FIELD, dataType: 'LARGE_TEXT', model: 'contact' }) });
+    if (!c.ok) throw new Error(`GHL custom field create ${c.status}: ${await c.text()}`);
+    const cj = (await c.json()) as { customField?: { id?: string }; id?: string };
+    id = cj.customField?.id || cj.id;
+    if (!id) throw new Error('GHL custom field create returned no id');
+  }
+  websiteMessageFieldId = id;
   return id;
 }
 
