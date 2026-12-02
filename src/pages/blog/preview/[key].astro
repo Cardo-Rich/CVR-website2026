@@ -12,6 +12,7 @@ import ArticleView from '../../../components/blog/ArticleView.astro';
 import { getPublishedArticles, getDraftArticles } from '../../../lib/content/articles';
 import { getNeighborhoods } from '../../../lib/content/neighborhoods';
 import { pickRelated } from '../../../lib/content/related';
+import { categoryGroups } from '../../../data/blog';
 
 export async function getStaticPaths() {
   const [drafts, published, neighborhoods] = await Promise.all([getDraftArticles(), getPublishedArticles(), getNeighborhoods()]);
@@ -30,7 +31,8 @@ const nav = [
   { label: 'Blog', href: '/blog', active: true },
 ];
 const cta = { label: 'Free estimate', href: '/owners#estimate' };
-const isGuestGuide = a.showOnHome === true;
+const guestCategories = ['Explore like a local', ...(categoryGroups['Explore like a local'] || [])];
+const isGuestGuide = a.showOnHome === true || guestCategories.includes(a.category);
 const savedAt = new Date(a.updatedAt);
 const savedLabel = isNaN(savedAt.getTime()) ? '' : ` Draft saved ${savedAt.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', dateStyle: 'medium', timeStyle: 'short' })} Pacific.`;
 const previewNote = `This article is not published and this link is unlisted. It will go live at /blog/${a.slug} once published from the admin editor.${savedLabel}`;

@@ -22,12 +22,11 @@ Owner: 5 · Guest: 6 (autopilot posts since Nov 9; target roughly 50/50)
 | Fri Nov 27 | Ocean Beach neighborhood guide for visitors (pier, Newport Ave, dog beach link, where to eat; verify hours) | Guest | No | Published (/blog/ocean-beach-san-diego-visitor-guide) |
 | Mon Nov 30 | How owners should hear about repairs: work orders, photos and closing the loop (general; no names, homes or vendors) | Owner | No | Published (/blog/how-a-property-manager-should-report-repairs-to-owners) |
 | Wed Dec 2 | How to spot a fake booking message or payment link before a San Diego stay (general; verify against Airbnb and FTC pages; no names, no platform blame) | Guest | No | Published (/blog/how-to-spot-a-fake-vacation-rental-booking-message) |
-| Fri Dec 4 | Point Loma visitor guide (Cabrillo, Liberty Station, Shelter Island; verify hours with NPS and venue sites) | Guest | No | Planned |
+| Thu Dec 3 | Point Loma visitor guide (Cabrillo, Liberty Station, Shelter Island; verify hours with NPS and venue sites) | Guest | No | Planned |
 | Mon Dec 7 | Coronado short-term rental rules for owners (minimum stay, permits, TOT; primary sources only: coronado.ca.us, municipal code) | Owner | No | Planned |
-| Wed Dec 9 | Who files and pays San Diego TOT when a manager runs your rental (verify every detail on sandiego.gov public pages; no Cardo account details) | Owner | No | Planned |
-| Fri Dec 11 | Displaced-housing series 1/3: temporary housing during a home insurance claim in San Diego, how ALE works (Rich's request; follow docs/seo-autopilot/displaced-housing-keywords.md; CDI primary sources, not-advice line) | Guest | No | Planned |
+| Thu Dec 10 | Displaced-housing series 1/3: temporary housing during a home insurance claim in San Diego, how ALE works (Rich's request; follow docs/seo-autopilot/displaced-housing-keywords.md; CDI primary sources, not-advice line) | Guest | No | Planned |
 | Mon Dec 14 | Displaced-housing series 2/3: where to stay after a fire, flood or water damage in San Diego, a family checklist (brief in displaced-housing-keywords.md) | Guest | No | Planned |
-| Wed Dec 16 | Displaced-housing series 3/3: where to live during a San Diego home remodel, hotel vs. furnished home vs. monthly lease (brief in displaced-housing-keywords.md) | Guest | No | Planned |
+| Thu Dec 17 | Displaced-housing series 3/3: where to live during a San Diego home remodel, hotel vs. furnished home vs. monthly lease (brief in displaced-housing-keywords.md) | Guest | No | Planned |
 
 ## Backlog
 
@@ -36,14 +35,15 @@ Starter ideas from `docs/seo-aeo-strategy.md` and gaps in the current Journal
 
 - Owner: San Diego revenue benchmarks by neighborhood, 2026
 - Owner: Oceanside, Carlsbad, Encinitas, Del Mar rules (one short page each; Coronado scheduled Dec 7)
-- Guest: Neighborhood guide for North Park (Ocean Beach published Nov 27, Point Loma scheduled Dec 4)
+- Guest: Neighborhood guide for North Park (Ocean Beach published Nov 27, Point Loma scheduled Dec 3)
 - Done Dec 2 (PR #108): the dog post's Dog Beach section now links to the Ocean Beach guide.
-- Scheduled Wed Dec 9: Who files and pays San Diego TOT when a manager runs your rental (the City Treasurer now has management companies remit for all managed homes under one PM TOT certificate on a summary return, per a Nov 19, 2026 Treasurer notice in Rich's inbox). Verify every detail on sandiego.gov public pages first; no Cardo account details.
+- Owner, next open owner slot after the displaced-housing series: Who files and pays San Diego TOT when a manager runs your rental (the City Treasurer now has management companies remit for all managed homes under one PM TOT certificate on a summary return, per a Nov 19, 2026 Treasurer notice in Rich's inbox). Verify every detail on sandiego.gov public pages first; no Cardo account details.
 - Owner: Airbnb's new house rules policy (7 standard rules, the rest move to "Additional rules"; effective Nov 20, 2026 per a Guesty notice in Slack): what owners should change. Verify every detail against Airbnb's own help pages first.
 
 ## Notes
 
-- Dec 2: Rich asked for a displaced-housing series (insurance/ALE, fire and water, remodel) plus a service page. Keyword brief and Cardo's confirmed offer are in `displaced-housing-keywords.md`. The /insurance-housing page is an interactive-session PR awaiting Rich's approval; do not merge it from the autopilot. Link it from the series once it is live, otherwise /contact. Next owner slot after the series: Fri Dec 18.
+- Dec 2: Rich moved posts to Monday and Thursday (2 a week) and set the post shape in RUNBOOK.md (help first, early link to a relevant Cardo service where it fits, key takeaways, tip and "How Cardo handles this" callouts). Re-slotted: Point Loma to Thu Dec 3, displaced-housing series to Thu Dec 10, Mon Dec 14, Thu Dec 17; North Park and the TOT post back to the backlog.
+- Dec 2: Rich asked for a displaced-housing series (insurance/ALE, fire and water, remodel) plus a service page. Keyword brief and Cardo's confirmed offer are in `displaced-housing-keywords.md`. The /insurance-housing page is an interactive-session PR awaiting Rich's approval; do not merge it from the autopilot. Link it from the series once it is live, otherwise /contact. Next owner slot after the series: Mon Dec 21.
 - Nov 17: Rich asked (Nov 16, PR #84, open) for shorter posts: owner guides 900–1,300 words, guest 600–1,000, state each fact once. Autopilot follows that now, even before #84 merges.
 
 ## Open questions for Rich

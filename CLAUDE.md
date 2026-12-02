@@ -79,7 +79,12 @@
   offline. `npm run blog:prune-revisions` runs daily in CI.
 - Article body HTML uses the site's prose vocabulary: `<p class='lede'>` for
   the opening paragraph, `<h2>`/`<h3>`, `<blockquote>`, `<ul>`, `<a
-  class='inline'>`, and `<div class='callout'><p class='eyebrow'>…</p><p>…</p></div>`.
+  class='inline'>`, `<div class='callout'><p class='eyebrow'>…</p><p>…</p></div>`
+  (add `callout--tip` for advice or `callout--cardo` for "How Cardo handles
+  this"), and `<div class='takeaways'><p class='eyebrow'>Key takeaways</p><ul>…</ul></div>`.
+  Every `<h2>` becomes a table-of-contents entry, so write H2s as clear
+  questions or topics. The page adds the contents list, sidebar CTA,
+  "Summarize with AI" and share links itself (`ArticleView.astro`).
 
 ## Project shape
 
