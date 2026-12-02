@@ -1,0 +1,329 @@
+---
+import Base from '../layouts/Base.astro';
+import MarketingHeader from '../components/sections/MarketingHeader.astro';
+import Footer from '../components/sections/Footer.astro';
+import { company } from '../data/site';
+
+// Service page for families displaced by a home insurance claim (fire, water,
+// mold, smoke) or a long repair, and for the adjusters and ALE housing
+// providers who place them. Offer details confirmed by Rich, Dec 2026:
+// 30+ night stays, pet-friendly homes, direct billing to the insurer or
+// housing provider, and placements through housing providers and adjusters.
+// Rich added (Dec 2026): Cardo works with remediation companies, the fire
+// department and the American Red Cross.
+// The ALE rules below are quoted from California Department of Insurance
+// pages; re-check them before changing any figure.
+const UPDATED_ISO = '2026-12-02';
+const UPDATED_LABEL = 'December 2026';
+
+const description =
+  'Furnished, pet-friendly San Diego homes for families displaced by fire, water or mold damage. Stays of 30+ nights, with direct billing to insurers and ALE providers.';
+
+const offers = [
+  { t: 'Stays of a month or longer', d: 'Book by the month while the repair or rebuild runs, and extend as the timeline changes.' },
+  { t: 'Direct billing', d: 'We can invoice the insurance company or the housing provider directly, so the family does not have to front the rent.' },
+  { t: 'Room for the whole household', d: 'Furnished houses with full kitchens, laundry and separate bedrooms, closer to normal life than a hotel room.' },
+  { t: 'Pets welcome', d: 'Pet-friendly homes are available, so dogs and cats can stay with the family.' },
+  { t: 'One point of contact for everyone', d: 'We work with adjusters, ALE housing companies, remediation and restoration companies, the fire department and the American Red Cross, and take placements through them.' },
+  { t: 'A local team, 24/7', d: 'Guest messages are answered around the clock by our San Diego team, for the length of the stay.' },
+];
+
+const steps = [
+  { n: '1', title: 'Tell us what the household needs', blurb: 'Bedrooms, pets, the neighborhood or school the family wants to stay near, the move-in date and the expected length of the repair.' },
+  { n: '2', title: 'We match a furnished home', blurb: 'We send available homes that fit, with photos and the monthly rate, to the family, the adjuster or the housing provider.' },
+  { n: '3', title: 'Billing is set up once', blurb: 'The stay can be billed directly to the insurer or housing provider, or paid by the family and submitted with their claim.' },
+  { n: '4', title: 'Extend as the timeline moves', blurb: 'Repairs rarely finish on the first estimate. Tell us when the end date changes and we extend the stay where the home is available.' },
+];
+
+const neighborhoods = [
+  { name: 'La Jolla', href: '/neighborhoods/la-jolla' },
+  { name: 'Pacific Beach', href: '/neighborhoods/pacific-beach' },
+  { name: 'Mission Beach', href: '/neighborhoods/mission-beach' },
+  { name: 'Del Mar', href: '/neighborhoods/del-mar' },
+  { name: 'Encinitas', href: '/neighborhoods/encinitas' },
+  { name: 'Carlsbad', href: '/neighborhoods/carlsbad' },
+  { name: 'Coronado', href: '/neighborhoods/coronado' },
+];
+
+const faqs = [
+  {
+    q: 'Does homeowners insurance pay for a furnished rental after a fire or water damage?',
+    a: 'Usually, if the damage is covered and the home cannot be lived in. That coverage is called additional living expenses (ALE) or loss of use. In California, the Department of Insurance lists temporary rent and furniture rental for a temporary residence among the costs ALE covers, up to the policy limit. Your policy and adjuster decide what applies to your claim.',
+  },
+  {
+    q: 'How long does ALE last in California?',
+    a: 'After a declared state of emergency, the California Department of Insurance says ALE lasts at least 24 months, plus a 12-month extension for delays beyond the policyholder\'s control and further six-month extensions for good cause (Insurance Code section 2060). A policy\'s dollar limit can run out before those time limits. For claims outside a state of emergency, the policy terms apply.',
+  },
+  {
+    q: 'Can you bill my insurance company directly?',
+    a: 'Yes. We can invoice the insurer or the ALE housing provider handling your claim directly. If your insurer prefers to reimburse you, we provide itemized receipts for the claim.',
+  },
+  {
+    q: 'Can we bring our dog or cat?',
+    a: 'Yes, in our pet-friendly homes. Tell us about the pets when you first contact us so we only send homes that allow them.',
+  },
+  {
+    q: 'What is the minimum stay?',
+    a: 'These stays are booked by the month, 30 nights or longer. For a shorter displacement, such as a few nights after a small kitchen fire, contact us and we will check what is available.',
+  },
+  {
+    q: 'I am an adjuster, housing provider or remediation company. How do we place a family?',
+    a: `Email ${company.email} or call ${company.phone} with the household size, pets, preferred area, move-in date and expected length of stay. We reply with available homes and monthly rates and set up billing with you.`,
+  },
+];
+
+const pageSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': 'https://cardorentals.com/insurance-housing',
+  name: 'Temporary Housing for Insurance Claims in San Diego',
+  description,
+  dateModified: UPDATED_ISO,
+  isPartOf: { '@id': 'https://cardorentals.com/#organization' },
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://cardorentals.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Insurance housing', item: 'https://cardorentals.com/insurance-housing' },
+    ],
+  },
+});
+
+const serviceSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Temporary furnished housing for insurance claims',
+  serviceType: 'Insurance and additional living expense (ALE) housing',
+  provider: { '@id': 'https://cardorentals.com/#organization' },
+  areaServed: { '@type': 'AdministrativeArea', name: 'San Diego County, California' },
+  description,
+  url: 'https://cardorentals.com/insurance-housing',
+});
+
+const faqSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+});
+---
+
+<Base
+  title="Insurance Temporary Housing in San Diego | Cardo"
+  description={description}
+  image="/assets/og/og-concierge.jpg"
+  imageAlt="A furnished San Diego home from Cardo Vacation Rentals"
+>
+  <script slot="head" type="application/ld+json" is:inline set:html={pageSchema} />
+  <script slot="head" type="application/ld+json" is:inline set:html={serviceSchema} />
+  <MarketingHeader />
+
+  <main>
+    <section class="phero" data-screen-label="Insurance housing hero">
+      <img class="phero__bg" src="/assets/photos/interior-coastal-condo-living.jpg" alt="" />
+      <div class="phero__overlay"></div>
+      <div class="phero__inner narrow">
+        <p class="eyebrow">Insurance and repair stays</p>
+        <h1>Temporary housing for insurance claims in San Diego.</h1>
+        <p>
+          When fire, water, smoke or mold makes a home unlivable, the family still needs bedrooms,
+          a kitchen and a place for the dog, often for months. Cardo offers furnished San Diego
+          homes for stays of 30 nights or longer, <strong>billed directly to the insurer or ALE
+          housing provider</strong>, with pet-friendly options.
+        </p>
+        <a class="btn btn-lg" href={`mailto:${company.email}?subject=Insurance%20housing%20request`}>Request a home</a>
+        <p class="ih-updated">Updated {UPDATED_LABEL}</p>
+      </div>
+    </section>
+
+    <section class="section-pad" data-screen-label="What we offer">
+      <div class="section-wrap">
+        <div class="section-head reveal" style="max-width:720px">
+          <p class="eyebrow">What is included</p>
+          <h2>A furnished house instead of a hotel room.</h2>
+        </div>
+        <div class="ih-grid">
+          {offers.map((o) => (
+            <div class="ih-card reveal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--rose)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+              <div>
+                <h3>{o.t}</h3>
+                <p>{o.d}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad ih-alt" data-screen-label="How it works">
+      <div class="section-wrap">
+        <div class="section-head reveal" style="max-width:720px">
+          <p class="eyebrow">How it works</p>
+          <h2>From the first call to move-in.</h2>
+        </div>
+        <ol class="ih-steps">
+          {steps.map((s) => (
+            <li class="ih-step reveal">
+              <span class="ih-step__n">{s.n}</span>
+              <div>
+                <h3 class="ih-step__title">{s.title}</h3>
+                <p class="ih-step__blurb">{s.blurb}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section-pad" data-screen-label="ALE basics">
+      <div class="section-wrap ih-prose">
+        <p class="eyebrow">For policyholders</p>
+        <h2>How additional living expense coverage works in California.</h2>
+        <p>
+          Most homeowners policies include additional living expense (ALE) or loss-of-use
+          coverage, which pays the extra cost of living elsewhere while a covered loss is repaired.
+          The California Department of Insurance lists temporary rent, furniture rental for a
+          temporary residence, extra transportation to work or school, and moving and storage among
+          the covered costs, and says policyholders are entitled to the same standard of living
+          they had before the loss
+          (<a class="inline" href="https://www.insurance.ca.gov/01-consumers/140-catastrophes/toptentips_wildfireclaimants.cfm" target="_blank" rel="noopener">CDI tips for wildfire claimants</a>,
+          <a class="inline" href="https://www.insurance.ca.gov/01-consumers/105-type/95-guides/03-res/res-prop-claim.cfm" target="_blank" rel="noopener">CDI residential claims guide</a>).
+        </p>
+        <p>
+          After a declared state of emergency, ALE lasts at least 24 months, with extensions for
+          delays outside the family's control, though a policy's dollar limit can be used up first
+          (<a class="inline" href="https://www.insurance.ca.gov/0400-news/0102-alerts/2025/Insurance-coverage-for-additional-living.cfm" target="_blank" rel="noopener">CDI consumer alert on ALE</a>).
+          Keep every receipt, and confirm with your adjuster which costs your policy covers before
+          you book.
+        </p>
+        <p class="ih-fine">As of {UPDATED_LABEL}. This page is general information, not insurance or legal advice.</p>
+        <p class="ih-fine">
+          Need emergency shelter tonight, or help without insurance? Call 211 San Diego or contact the
+          American Red Cross, which coordinates emergency shelter and recovery aid. We work with the
+          Red Cross and the fire department when a family needs a longer stay after the first nights.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad ih-alt" data-screen-label="Where">
+      <div class="section-wrap ih-prose">
+        <p class="eyebrow">Where</p>
+        <h2>Homes across the San Diego coast.</h2>
+        <p>
+          Families often want to stay near their children's schools and their own neighborhood.
+          Tell us the area that matters and we will check what is available there. Our homes are in
+          {neighborhoods.map((n, i) => (
+            <>{i > 0 && (i === neighborhoods.length - 1 ? ' and ' : ', ')}<a class="inline" href={n.href}>{n.name}</a></>
+          ))},
+          among other San Diego neighborhoods.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad" data-screen-label="Insurance housing FAQ">
+      <div class="section-wrap">
+        <div class="faq__head reveal">
+          <p class="eyebrow center" style="justify-content:center">Questions</p>
+          <h2>Insurance housing, answered.</h2>
+        </div>
+        <div class="faq__list" data-faq>
+          {faqs.map((f, i) => (
+            <div class:list={['faq__item', i === 0 ? 'is-open' : '']} data-faq-item>
+              <button class="faq__q" type="button" aria-expanded={i === 0 ? 'true' : 'false'}>
+                <span>{f.q}</span>
+                <span class="faq__plus">+</span>
+              </button>
+              <div class="faq__panel">
+                <p class="muted faq__a">{f.a}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <script type="application/ld+json" is:inline set:html={faqSchema} />
+    </section>
+
+    <section class="cta" data-screen-label="CTA">
+      <div class="cta__inner reveal">
+        <p class="eyebrow">Families, adjusters, housing providers and remediation teams</p>
+        <h2>Tell us what the household needs.</h2>
+        <p>
+          Send the household size, pets, preferred area, move-in date and expected length of stay.
+          We reply with available homes and monthly rates.
+        </p>
+        <a class="btn btn-lg" href={`mailto:${company.email}?subject=Insurance%20housing%20request`}>Email {company.email}</a>
+        <p class="ih-phone">Or call <a href={`tel:${company.phoneHref}`}>{company.phone}</a></p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  .ih-alt { background: var(--cream); }
+  .ih-updated { margin-top: 14px; font-size: 0.8rem; color: rgba(255, 255, 255, 0.75); }
+
+  .ih-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .ih-card { display: flex; gap: 12px; align-items: flex-start; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px 20px; box-shadow: var(--shadow-sm); }
+  .ih-card svg { flex: none; width: 22px; height: 22px; margin-top: 2px; }
+  .ih-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+  .ih-card p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+
+  .ih-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 26px; max-width: 820px; position: relative; }
+  .ih-steps::before { content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; background: var(--line); }
+  .ih-step { position: relative; display: flex; gap: 18px; align-items: flex-start; }
+  .ih-step__n { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
+  .ih-step__title { margin: 2px 0 6px; font-size: 1.15rem; }
+  .ih-step__blurb { margin: 0; color: var(--muted); font-size: 0.96rem; line-height: 1.6; }
+
+  .ih-prose { max-width: 820px; }
+  .ih-prose h2 { margin: 8px 0 16px; }
+  .ih-prose p { font-size: 1.02rem; line-height: 1.7; color: var(--text-body); }
+  .ih-fine { font-size: 0.85rem !important; color: var(--muted) !important; }
+  .ih-phone { margin-top: 14px; }
+
+  /* FAQ accordion (same visual as the owner guides; scoped here for the same reason). */
+  .faq__head { text-align: center; margin-bottom: 44px; }
+  .faq__head h2 { margin: 8px 0 0; }
+  .faq__list { max-width: var(--container-narrow); margin: 0 auto; }
+  .faq__item { border-bottom: 1px solid var(--line); }
+  .faq__q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 0; background: none; border: none; cursor: pointer; text-align: left; font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; color: var(--ink); }
+  .faq__plus { color: var(--rose); flex: none; transition: transform var(--dur) var(--ease); }
+  .faq__item.is-open .faq__plus { transform: rotate(45deg); }
+  .faq__panel { max-height: 0; overflow: hidden; transition: max-height var(--dur) var(--ease); }
+  .faq__a { margin: 0; padding: 0 0 26px; font-size: 1.05rem; line-height: 1.65; color: var(--text-body); max-width: 760px; }
+
+  @media (max-width: 900px) { .ih-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .ih-grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  import '../scripts/reveal.js';
+
+  // FAQ accordion, same single-open behavior as the owner guides.
+  const list = document.querySelector('[data-faq]');
+  list?.querySelectorAll('[data-faq-item]').forEach((item) => {
+    const btn = item.querySelector('.faq__q');
+    const panel = item.querySelector('.faq__panel') as HTMLElement | null;
+    btn?.addEventListener('click', () => {
+      const willOpen = !item.classList.contains('is-open');
+      list.querySelectorAll('[data-faq-item]').forEach((o) => {
+        o.classList.remove('is-open');
+        o.querySelector('.faq__q')?.setAttribute('aria-expanded', 'false');
+        (o.querySelector('.faq__panel') as HTMLElement).style.maxHeight = '';
+      });
+      if (willOpen && panel) {
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+  const open = list?.querySelector('[data-faq-item].is-open .faq__panel') as HTMLElement | null;
+  if (open) open.style.maxHeight = open.scrollHeight + 'px';
+</script>
