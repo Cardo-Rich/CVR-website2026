@@ -21,11 +21,11 @@ interface LeadMeta {
 // Recipients are fixed server-side so the public endpoint can't be used to email
 // arbitrary addresses.
 const LEADS: Record<LeadType, LeadMeta> = {
-  referral: { label: 'Realtor referral', source: 'Realtor Referral Program', tags: ['Website Lead', 'Realtor Referral'], notify: 'sales@cardorentals.com' },
+  referral: { label: 'Realtor referral', source: 'Realtor Referral Program', tags: ['Website Lead', 'Realtor Referral'], notify: 'sales@cardorentals.com', message: 'Notes' },
   vendor:   { label: 'Vendor application', source: 'Vendor Application', tags: ['Website Lead', 'Vendor'], notify: 'sales@cardorentals.com', message: 'About' },
-  owner:    { label: 'Owner estimate request', source: 'Case Study Page', tags: ['Website Lead', 'Owner Lead', 'Case Study'], notify: 'sales@cardorentals.com' },
-  contact:  { label: 'Website contact message', source: 'Contact Page', tags: ['Website Lead', 'Contact Form'], notify: 'service@cardorentals.com' },
-  costseg:  { label: 'Cost segregation inquiry', source: 'Cost Segregation', tags: ['Website Lead', 'Cost Segregation'], notify: 'sales@cardorentals.com', pipeline: 'Cost Segregation' },
+  owner:    { label: 'Owner estimate request', source: 'Case Study Page', tags: ['Website Lead', 'Owner Lead', 'Case Study'], notify: 'sales@cardorentals.com', message: 'message' },
+  contact:  { label: 'Website contact message', source: 'Contact Page', tags: ['Website Lead', 'Contact Form'], notify: 'service@cardorentals.com', message: 'Message' },
+  costseg:  { label: 'Cost segregation inquiry', source: 'Cost Segregation', tags: ['Website Lead', 'Cost Segregation'], notify: 'sales@cardorentals.com', pipeline: 'Cost Segregation', message: 'Notes' },
 };
 
 export interface LeadInput {
