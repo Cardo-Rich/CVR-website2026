@@ -25,6 +25,9 @@ Owner: 5 · Guest: 6 (autopilot posts since Nov 9; target roughly 50/50)
 | Fri Dec 4 | Point Loma visitor guide (Cabrillo, Liberty Station, Shelter Island; verify hours with NPS and venue sites) | Guest | No | Planned |
 | Mon Dec 7 | Coronado short-term rental rules for owners (minimum stay, permits, TOT; primary sources only: coronado.ca.us, municipal code) | Owner | No | Planned |
 | Wed Dec 9 | Who files and pays San Diego TOT when a manager runs your rental (verify every detail on sandiego.gov public pages; no Cardo account details) | Owner | No | Planned |
+| Fri Dec 11 | Displaced-housing series 1/3: temporary housing during a home insurance claim in San Diego, how ALE works (Rich's request; follow docs/seo-autopilot/displaced-housing-keywords.md; CDI primary sources, not-advice line) | Guest | No | Planned |
+| Mon Dec 14 | Displaced-housing series 2/3: where to stay after a fire, flood or water damage in San Diego, a family checklist (brief in displaced-housing-keywords.md) | Guest | No | Planned |
+| Wed Dec 16 | Displaced-housing series 3/3: where to live during a San Diego home remodel, hotel vs. furnished home vs. monthly lease (brief in displaced-housing-keywords.md) | Guest | No | Planned |
 
 ## Backlog
 
@@ -40,6 +43,7 @@ Starter ideas from `docs/seo-aeo-strategy.md` and gaps in the current Journal
 
 ## Notes
 
+- Dec 2: Rich asked for a displaced-housing series (insurance/ALE, fire and water, remodel) plus a service page. Keyword brief and Cardo's confirmed offer are in `displaced-housing-keywords.md`. The /insurance-housing page is an interactive-session PR awaiting Rich's approval; do not merge it from the autopilot. Link it from the series once it is live, otherwise /contact. Next owner slot after the series: Fri Dec 18.
 - Nov 17: Rich asked (Nov 16, PR #84, open) for shorter posts: owner guides 900–1,300 words, guest 600–1,000, state each fact once. Autopilot follows that now, even before #84 merges.
 
 ## Open questions for Rich
