@@ -2,10 +2,10 @@ import { onRequest, onCall, HttpsError } from 'firebase-functions/v2/https';
 import { defineSecret, defineString } from 'firebase-functions/params';
 import { getAuth } from 'firebase-admin/auth';
 import { getDb, getBucket, getAdminApp } from './db.js';
-import { makeSendEmail, signingInviteHtml } from './email.js';
+import { makeSendEmail, signingInviteHtml, signingUpdatedHtml } from './email.js';
 import { buildPdf } from './pdf.js';
 import {
-  createAgreement, getAgreementPublic, signAgreement, listAgreements, deleteAgreement,
+  createAgreement, updateAgreement, getAgreementPublic, signAgreement, listAgreements, deleteAgreement,
   getSettings, setSettings, HttpErr, isValidToken,
 } from './actions.js';
 import { resolveAdmin } from './claims.js';
@@ -295,6 +295,32 @@ export const adminCreate = onCall({ secrets: [RESEND_API_KEY] }, async (req) => 
     const send = makeSendEmail(RESEND_API_KEY.value(), settings);
     emailed = await send([doc.clientEmail], 'Your Cardo Vacation Rentals management agreement is ready to sign', signingInviteHtml(doc.clientName || '', url));
   } catch (e) { console.error('invite email failed', e); }
+  return { token: doc.token, url, emailed };
+});
+// Edit an unsigned agreement in place (same token, so the client's link keeps
+// working). Optionally re-emails the client so they know the terms changed.
+export const adminUpdate = onCall({ secrets: [RESEND_API_KEY] }, async (req) => {
+  requireAdmin(req.auth);
+  let doc;
+  try {
+    doc = await updateAgreement(getDb(), String(req.data?.token || ''), req.data);
+  } catch (e) {
+    if (e instanceof HttpErr) {
+      const code = e.status === 404 ? 'not-found' : e.status === 409 ? 'failed-precondition' : 'invalid-argument';
+      throw new HttpsError(code, e.message);
+    }
+    throw e; // real failures propagate and log as internal errors
+  }
+  const origin = String(req.data?.siteOrigin || '').replace(/\/$/, '');
+  const url = `${origin}/agreement/?t=${doc.token}`;
+  let emailed = false;
+  if (req.data?.notifyClient) {
+    try {
+      const settings = await getSettings(getDb());
+      const send = makeSendEmail(RESEND_API_KEY.value(), settings);
+      emailed = await send([doc.clientEmail], 'Your Cardo Vacation Rentals management agreement has been updated', signingUpdatedHtml(doc.clientName || '', url));
+    } catch (e) { console.error('update email failed', e); }
+  }
   return { token: doc.token, url, emailed };
 });
 export const adminList = onCall(async (req) => { requireAdmin(req.auth); return { agreements: await listAgreements(getDb()) }; });

@@ -6,6 +6,8 @@ import type { AgreementDoc, PortalSettings, PublicAgreementView } from './types.
 
 export function newToken(): string { return randomBytes(18).toString('hex'); } // 36 hex chars
 
+const STALE_MSG = 'Cardo updated this agreement after you opened it. Please reload the page to review the latest terms before signing. Your details are saved.';
+
 export function isValidToken(token: string): boolean { return /^[0-9a-f]{20,}$/.test(token); }
 
 export interface BucketLike {
@@ -29,26 +31,53 @@ export async function setSettings(db: Firestore, patch: Partial<PortalSettings>)
   if (Object.keys(clean).length) await db.doc('config/portalSettings').set(clean, { merge: true });
 }
 
-export async function createAgreement(
-  db: Firestore,
-  input: { clientName?: string; clientEmail: string; terms?: Record<string, string>; addendum?: string },
-): Promise<AgreementDoc> {
-  const clientEmail = String(input.clientEmail || '').trim();
+type AgreementInput = { clientName?: string; clientEmail: string; terms?: Record<string, string>; addendum?: string };
+
+// Shared validation/normalisation for create and edit.
+function cleanInput(input: AgreementInput) {
+  const clientEmail = String(input?.clientEmail || '').trim();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clientEmail)) throw new HttpErr('A valid client email is required', 400);
   const terms: Record<string, string> = {};
   for (const m of TERMS_META) {
     const raw = String(input.terms?.[m.key] ?? m.default).trim();
     terms[m.key] = raw === '' ? m.default : raw;
   }
-  const doc: AgreementDoc = {
-    token: newToken(), status: 'sent',
+  return {
     clientName: String(input.clientName || '').trim() || null,
     clientEmail, terms, addendum: String(input.addendum || ''),
+  };
+}
+
+export async function createAgreement(db: Firestore, input: AgreementInput): Promise<AgreementDoc> {
+  const doc: AgreementDoc = {
+    token: newToken(), status: 'sent',
+    ...cleanInput(input),
     owner: null, acks: null, sigName: null, sigDate: null, sigData: null,
     signedAt: null, createdAt: new Date().toISOString(), pdfPath: null,
+    revision: 0, updatedAt: null,
   };
   await db.doc(`agreements/${doc.token}`).set(doc);
   return doc;
+}
+
+// Staff edit of an agreement that has not been signed yet. The token (and so
+// the client's signing link) stays the same; the revision bump makes a signing
+// page that loaded the old terms refuse to submit until it is reloaded.
+export async function updateAgreement(
+  db: Firestore, token: string, input: AgreementInput,
+): Promise<AgreementDoc> {
+  if (!isValidToken(token)) throw new HttpErr('Agreement not found', 404);
+  const clean = cleanInput(input);
+  const ref = db.doc(`agreements/${token}`);
+  return db.runTransaction(async (tx) => {
+    const snap = await tx.get(ref);
+    if (!snap.exists) throw new HttpErr('Agreement not found', 404);
+    const d = snap.data() as AgreementDoc;
+    if (d.status === 'signed') throw new HttpErr('This agreement has already been signed and can no longer be edited.', 409);
+    const next: AgreementDoc = { ...d, ...clean, revision: (d.revision ?? 0) + 1, updatedAt: new Date().toISOString() };
+    tx.set(ref, next);
+    return next;
+  });
 }
 
 async function getDoc(db: Firestore, token: string): Promise<AgreementDoc> {
@@ -66,16 +95,20 @@ export async function getAgreementPublic(db: Firestore, token: string): Promise<
     terms: d.terms, addendum: d.addendum,
     owner: signed ? d.owner : null, acks: signed ? d.acks : null,
     sigName: d.sigName, sigDate: d.sigDate, sigData: signed ? d.sigData : null, signedAt: d.signedAt,
+    revision: d.revision ?? 0,
   };
 }
 
 export async function signAgreement(
   db: Firestore, bucket: BucketLike, token: string,
-  input: { owner: Record<string, string>; acks: Record<string, boolean>; sigName: string; sigDate: string; sigData: string },
+  input: { owner: Record<string, string>; acks: Record<string, boolean>; sigName: string; sigDate: string; sigData: string; revision?: number },
   sendMail: (to: string[], subject: string, html: string, attachments?: { filename: string; content: string }[]) => Promise<boolean>,
 ): Promise<{ signedAt: string; emailed: boolean }> {
   const d = await getDoc(db, token);
   if (d.status === 'signed') throw new HttpErr('This agreement has already been signed.', 409);
+  // The page sends the revision it displayed. A mismatch means Cardo edited the
+  // terms after the page loaded, so the owner must see the new version first.
+  if (Number(input.revision ?? 0) !== (d.revision ?? 0)) throw new HttpErr(STALE_MSG, 409);
   const owner = input.owner || {}, acks = input.acks || {};
   const sigName = String(input.sigName || '').trim();
   const sigData = String(input.sigData || '');
@@ -89,18 +122,29 @@ export async function signAgreement(
   if (missing.length) throw new HttpErr('Please complete: ' + [...new Set(missing)].join(', ') + '.', 400);
 
   const signedAt = new Date().toISOString();
-  const signed: AgreementDoc = {
-    ...d, status: 'signed', owner, acks, sigName,
-    sigDate: String(input.sigDate || '').trim(), sigData, signedAt,
-  };
+  // Flip to signed atomically, re-checking status and revision, so a staff edit
+  // (or a second submit) cannot slip in between the checks above and this write.
+  const ref = db.doc(`agreements/${token}`);
+  const signed = await db.runTransaction(async (tx) => {
+    const cur = (await tx.get(ref)).data() as AgreementDoc | undefined;
+    if (!cur) throw new HttpErr('Agreement not found', 404);
+    if (cur.status === 'signed') throw new HttpErr('This agreement has already been signed.', 409);
+    if (Number(input.revision ?? 0) !== (cur.revision ?? 0)) throw new HttpErr(STALE_MSG, 409);
+    const next: AgreementDoc = {
+      ...cur, status: 'signed', owner, acks, sigName,
+      sigDate: String(input.sigDate || '').trim(), sigData, signedAt,
+    };
+    tx.set(ref, next);
+    return next;
+  });
   // Executed PDF → Storage
   let pdfPath: string | null = null;
   try {
     const pdf = await buildPdf(signed);
     pdfPath = `agreements/${token}/executed.pdf`;
     await bucket.file(pdfPath).save(Buffer.from(pdf), { contentType: 'application/pdf', resumable: false });
-  } catch (e) { console.error('pdf/store failed', e); }
-  await db.doc(`agreements/${token}`).set({ ...signed, pdfPath }, { merge: true });
+  } catch (e) { console.error('pdf/store failed', e); pdfPath = null; }
+  if (pdfPath) await ref.set({ pdfPath }, { merge: true });
 
   // Notify (best-effort)
   let emailed = false;
@@ -142,7 +186,8 @@ export async function listAgreements(db: Firestore) {
   return snap.docs.map((s) => {
     const d = s.data() as AgreementDoc;
     return { token: d.token, status: d.status, clientName: d.clientName, clientEmail: d.clientEmail,
-      terms: d.terms, createdAt: d.createdAt, signedAt: d.signedAt, sigName: d.sigName };
+      terms: d.terms, addendum: d.addendum ?? '', createdAt: d.createdAt, updatedAt: d.updatedAt ?? null,
+      signedAt: d.signedAt, sigName: d.sigName };
   });
 }
 

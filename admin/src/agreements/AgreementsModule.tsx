@@ -1,6 +1,6 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { TERMS_META } from '@shared/agreement-content';
-import { createAgreement, listAgreements, deleteAgreement, getSettings, setSettings as saveSettingsApi } from './api';
+import { createAgreement, updateAgreement, listAgreements, deleteAgreement, getSettings, setSettings as saveSettingsApi } from './api';
 import type { AgreementRow, Settings } from './types';
 import './agreements.css';
 
@@ -22,8 +22,12 @@ export default function AgreementsModule() {
   const [addendum, setAddendum] = useState('');
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState('');
-  const [sendResult, setSendResult] = useState<{ url: string; emailed: boolean; clientEmail: string } | null>(null);
+  const [sendResult, setSendResult] = useState<{ url: string; emailed: boolean; clientEmail: string; edited: boolean; notified: boolean } | null>(null);
   const [copied, setCopied] = useState(false);
+  // Edit mode: the form above edits an unsigned agreement in place (same link).
+  const [editing, setEditing] = useState<AgreementRow | null>(null);
+  const [notifyClient, setNotifyClient] = useState(true);
+  const formCardRef = useRef<HTMLElement>(null);
 
   // ----- Recent agreements -----
   const [agreements, setAgreements] = useState<AgreementRow[]>([]);
@@ -76,6 +80,37 @@ export default function AgreementsModule() {
     loadSettings();
   }, []);
 
+  function defaultTerms() {
+    return Object.fromEntries(TERMS_META.map((m) => [m.key, m.default]));
+  }
+
+  function resetForm() {
+    setTerms(defaultTerms());
+    setClientName('');
+    setClientEmail('');
+    setAddendum('');
+  }
+
+  function startEdit(a: AgreementRow) {
+    setEditing(a);
+    // Keys missing from older agreements fall back to today's defaults.
+    setTerms({ ...defaultTerms(), ...(a.terms || {}) });
+    setClientName(a.clientName || '');
+    setClientEmail(a.clientEmail || '');
+    setAddendum(a.addendum || '');
+    setNotifyClient(true);
+    setSendError('');
+    setSendResult(null);
+    setConfirmToken(null);
+    formCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function cancelEdit() {
+    setEditing(null);
+    setSendError('');
+    resetForm();
+  }
+
   function handleTermChange(key: string, value: string) {
     setTerms((t) => ({ ...t, [key]: value }));
   }
@@ -91,17 +126,22 @@ export default function AgreementsModule() {
     }
     setSending(true);
     try {
-      const res = await createAgreement({
+      const input = {
         clientName: clientName.trim(),
         clientEmail: trimmedEmail,
         terms,
         addendum,
         siteOrigin: window.location.origin,
+      };
+      const res = editing
+        ? await updateAgreement({ ...input, token: editing.token, notifyClient })
+        : await createAgreement(input);
+      setSendResult({
+        url: res.url, emailed: res.emailed, clientEmail: trimmedEmail,
+        edited: !!editing, notified: editing ? notifyClient : true,
       });
-      setSendResult({ url: res.url, emailed: res.emailed, clientEmail: trimmedEmail });
-      setClientName('');
-      setClientEmail('');
-      setAddendum('');
+      setEditing(null);
+      resetForm();
       await refreshList();
     } catch (err) {
       setSendError((err as Error).message);
@@ -127,6 +167,7 @@ export default function AgreementsModule() {
     setDeletingToken(token);
     try {
       await deleteAgreement(token);
+      if (editing?.token === token) cancelEdit();
       setAgreements((rows) => rows.filter((r) => r.token !== token));
       setConfirmToken(null);
     } catch (err) {
@@ -154,13 +195,27 @@ export default function AgreementsModule() {
   return (
     <div className="agreements">
       {/* ----- Create & send ----- */}
-      <section className="ag-card">
-        <div className="ag-kicker">New Agreement</div>
-        <h1>Send a Rental Management Agreement</h1>
-        <p className="ag-hint">
-          Set the commercial terms for this deal, then send. The client gets an email with a private
-          signing link — no account needed. When they sign, the executed PDF is emailed to both of you.
-        </p>
+      <section className={`ag-card${editing ? ' ag-card-editing' : ''}`} ref={formCardRef}>
+        {editing ? (
+          <>
+            <div className="ag-kicker">Editing Agreement</div>
+            <h1>Edit {editing.clientName || editing.clientEmail}&rsquo;s agreement</h1>
+            <p className="ag-hint">
+              Sent {fmtDate(editing.createdAt)}, not yet signed. Saving updates the agreement behind the
+              link you already sent, so the client sees the new terms the next time they open it. If they
+              have the old version open, they are asked to reload before they can sign.
+            </p>
+          </>
+        ) : (
+          <>
+            <div className="ag-kicker">New Agreement</div>
+            <h1>Send a Rental Management Agreement</h1>
+            <p className="ag-hint">
+              Set the commercial terms for this deal, then send. The client gets an email with a private
+              signing link — no account needed. When they sign, the executed PDF is emailed to both of you.
+            </p>
+          </>
+        )}
 
         <form onSubmit={handleSend}>
           <div className="ag-grid-2 ag-form-grid">
@@ -226,19 +281,44 @@ export default function AgreementsModule() {
             </div>
           </div>
 
+          {editing && (
+            <label className="ag-check">
+              <input
+                type="checkbox"
+                checked={notifyClient}
+                onChange={(ev) => setNotifyClient(ev.target.checked)}
+              />
+              <span>Email the client that the agreement was updated (same signing link)</span>
+            </label>
+          )}
           {sendError && <div className="ag-error-box">{sendError}</div>}
-          <button className="ag-submit-btn" type="submit" disabled={sending}>
-            {sending ? 'Sending…' : 'Create & Send Signing Link'}
-          </button>
+          <div className="ag-submit-row">
+            <button className="ag-submit-btn" type="submit" disabled={sending}>
+              {editing
+                ? sending ? 'Saving…' : 'Save Changes'
+                : sending ? 'Sending…' : 'Create & Send Signing Link'}
+            </button>
+            {editing && (
+              <button className="ag-ghost-btn" type="button" disabled={sending} onClick={cancelEdit}>
+                Cancel
+              </button>
+            )}
+          </div>
         </form>
 
         {sendResult && (
           <div className="ag-result-box">
-            <div className="ag-ms-label ag-result-label">Link created</div>
+            <div className="ag-ms-label ag-result-label">{sendResult.edited ? 'Changes saved' : 'Link created'}</div>
             <p className="ag-hint ag-hint-tight">
-              {sendResult.emailed
-                ? `Signing link emailed to ${sendResult.clientEmail}. You can also share it directly:`
-                : `Email isn't configured yet, so send this link to ${sendResult.clientEmail} yourself:`}
+              {sendResult.edited
+                ? !sendResult.notified
+                  ? `The agreement is updated. The client was not emailed; the signing link is unchanged:`
+                  : sendResult.emailed
+                    ? `The agreement is updated and ${sendResult.clientEmail} was emailed. The signing link is unchanged:`
+                    : `The agreement is updated, but the email to ${sendResult.clientEmail} did not go out. The signing link is unchanged:`
+                : sendResult.emailed
+                  ? `Signing link emailed to ${sendResult.clientEmail}. You can also share it directly:`
+                  : `Email isn't configured yet, so send this link to ${sendResult.clientEmail} yourself:`}
             </p>
             <div className="ag-link-row">
               <input className="ag-input ag-link-input" readOnly value={sendResult.url} />
@@ -281,7 +361,7 @@ export default function AgreementsModule() {
                   const link = `${window.location.origin}/agreement/?t=${a.token}`;
                   const pdf = `${AGREEMENTS_FN_BASE}?action=pdf&t=${a.token}`;
                   return (
-                    <tr key={a.token}>
+                    <tr key={a.token} className={editing?.token === a.token ? 'ag-row-editing' : undefined}>
                       <td>
                         <strong>{a.clientName || a.sigName || '—'}</strong>
                         <br />
@@ -325,6 +405,19 @@ export default function AgreementsModule() {
                             <a href={link} target="_blank" rel="noopener noreferrer">
                               Open
                             </a>
+                            {a.status === 'sent' && (
+                              <>
+                                {' · '}
+                                <button
+                                  className="ag-text-btn ag-edit-btn"
+                                  type="button"
+                                  disabled={editing?.token === a.token}
+                                  onClick={() => startEdit(a)}
+                                >
+                                  {editing?.token === a.token ? 'Editing' : 'Edit'}
+                                </button>
+                              </>
+                            )}
                             {a.status === 'signed' && (
                               <>
                                 {' · '}

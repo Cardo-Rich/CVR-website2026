@@ -286,3 +286,22 @@
 .agreements .ag-key-status.ag-key-off { color: var(--ag-warn); }
 .agreements .ag-settings-actions { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
 .agreements .ag-saved { color: var(--ag-success); }
+
+/* Edit mode for an unsigned agreement */
+.agreements .ag-card-editing { border-color: var(--pink); }
+.agreements .ag-card-editing .ag-kicker { color: var(--pink); }
+.agreements .ag-submit-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.agreements .ag-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  cursor: pointer;
+}
+.agreements .ag-check input { margin-top: 3px; accent-color: var(--pink); }
+.agreements .ag-edit-btn { vertical-align: baseline; }
+.agreements .ag-edit-btn:disabled { color: var(--muted); cursor: default; }
+.agreements .ag-row-editing td { background: rgba(237, 60, 120, 0.05); }

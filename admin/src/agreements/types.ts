@@ -4,7 +4,9 @@ export interface AgreementRow {
   clientName: string | null;
   clientEmail: string;
   terms: Record<string, string>;
+  addendum: string;
   createdAt: string;
+  updatedAt: string | null;
   signedAt: string | null;
   sigName: string | null;
 }
