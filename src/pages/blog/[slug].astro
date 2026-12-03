@@ -5,8 +5,7 @@ import Footer from '../../components/sections/Footer.astro';
 import ArticleView from '../../components/blog/ArticleView.astro';
 import { getPublishedArticles } from '../../lib/content/articles';
 import { getNeighborhoods } from '../../lib/content/neighborhoods';
-import { categoryGroups } from '../../data/blog';
-import { pickRelated } from '../../lib/content/related';
+import { pickRelated, isGuestArticle } from '../../lib/content/related';
 
 export async function getStaticPaths() {
   const articles = await getPublishedArticles();
@@ -32,13 +31,12 @@ const nav = [
 ];
 const cta = { label: 'Free estimate', href: '/owners#estimate' };
 
-// Guest-facing "explore" guides (surf, food, family) get a booking CTA; owner
-// articles get the earning-estimate CTA. showOnHome marks the guest guides;
-// so does any guest category (Surf & sand, Food & drink, Family adventures),
-// so new guest posts that are not pinned to the home page still get the
-// booking CTA.
-const guestCategories = categoryGroups['Explore like a local'] || [];
-const isGuestGuide = a.showOnHome === true || guestCategories.includes(a.category);
+// Guest-facing "explore" guides get a booking CTA; owner articles get the
+// earning-estimate CTA. showOnHome marks the guest guides; so does any guest
+// category ("Explore like a local" itself and its subcategories Surf & sand,
+// Food & drink, Family adventures), so new guest posts that are not pinned to
+// the home page still get the booking CTA. Shared with the related-posts rule.
+const isGuestGuide = isGuestArticle(a);
 
 // Structured data (BlogPosting) so search engines and AI answer engines can
 // read the article cleanly. Built from the article's own fields.
