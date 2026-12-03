@@ -305,6 +305,8 @@ const SECTION_TITLES = Object.fromEntries(SECTIONS.map((x) => [x.n, x.title]));
   const $$ = (sel: string) => Array.from(document.querySelectorAll(sel)) as HTMLElement[];
   const token = new URLSearchParams(location.search).get('t') || '';
   const DRAFT_KEY = 'cardo-rma-' + token;
+  // Revision of the terms this page shows; the server refuses a sign on a stale one.
+  let revision = 0;
 
   const gate = $('#gate');
   const sheet = $('#sheet');
@@ -496,7 +498,7 @@ const SECTION_TITLES = Object.fromEntries(SECTIONS.map((x) => [x.n, x.title]));
     btn.disabled = true;
     btn.textContent = 'Submitting…';
     try {
-      const res = await api({ action: 'sign', token, ...data });
+      const res = await api({ action: 'sign', token, revision, ...data });
       const when = new Date(res.signedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
       lockForm(data.sigName, when);
       try { localStorage.removeItem(DRAFT_KEY); } catch {}
@@ -524,6 +526,7 @@ const SECTION_TITLES = Object.fromEntries(SECTIONS.map((x) => [x.n, x.title]));
     }
     gate.hidden = true;
     sheet.hidden = false;
+    revision = Number(data.revision) || 0;
 
     // Terms (read-only, set in the owner portal)
     $$('[data-term]').forEach((el) => {
