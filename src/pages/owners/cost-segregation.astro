@@ -84,6 +84,12 @@ const pageSchema = JSON.stringify({
           <p class="eyebrow">The short-term rental advantage</p>
           <h2>Why STRs beat long-term rentals at tax time.</h2>
           <p class="lede muted">This is the part most owners don’t know about.</p>
+          <p class="cs-more">
+            More in the Journal:
+            <a href="/blog/the-7-day-rule-short-term-rental-w2-income">the 7-day rule and W-2 income</a>,
+            <a href="/blog/does-hiring-a-property-manager-affect-the-short-term-rental-tax-loophole">whether hiring a manager affects material participation</a>,
+            and <a href="/blog/cost-segregation-upfront-cash-flow">cost segregation and upfront cash flow</a>.
+          </p>
         </div>
         <ul class="cs-why__list reveal">
           <li>
@@ -222,6 +228,8 @@ const pageSchema = JSON.stringify({
   .cs-why__list li { display: flex; gap: 14px; align-items: flex-start; font-size: 1.02rem; line-height: 1.55; color: var(--ink); }
   .cs-why__list svg { flex: none; width: 24px; height: 24px; margin-top: 2px; }
   .cs-why__list strong { color: var(--ink); }
+  .cs-more { margin-top: 16px; font-size: .92rem; line-height: 1.6; color: var(--muted); }
+  .cs-more a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
   /* Examples */
   .cs-ex { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
