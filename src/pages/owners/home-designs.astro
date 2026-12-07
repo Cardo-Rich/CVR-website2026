@@ -64,6 +64,12 @@ const pageSchema = JSON.stringify({
             <h2>Beautiful is a strategy, not a splurge.</h2>
             <p class="lede muted">Guests book the photos and rate the experience. A home designed for short-term rental, durable, photogenic, and complete, earns more per night and turns first stays into five-star reviews. We design for the booking and the long run.</p>
             <p class="muted">Every project is led by a Cardo designer and built to the standards our management team has to live with after launch. Nothing decorative that won't survive a busy season.</p>
+            <p class="muted hd-intro__more">
+              The Journal covers the{' '}
+              <a href="/blog/five-design-choices-that-lift-your-nightly-rate">five design choices that lift a nightly rate</a>{' '}
+              and{' '}
+              <a href="/blog/turnovers-that-protect-five-star-reviews">what a turnover has to protect after launch</a>.
+            </p>
           </div>
           <div class="hd-stats reveal">
             <div class="hd-stat"><div class="hd-stat__v">+18%</div><div class="hd-stat__l">avg. nightly rate vs. comparable unstyled homes*</div></div>
@@ -180,6 +186,7 @@ const pageSchema = JSON.stringify({
 
 <style>
   /* Intro stats */
+  .hd-intro__more a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .hd-intro__grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: center; }
   .hd-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
   .hd-stat { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); }
