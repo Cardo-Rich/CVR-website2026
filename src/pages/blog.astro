@@ -78,7 +78,7 @@ const pageSchema = JSON.stringify({
       <section class="section-pad-sm" data-screen-label="Featured post" data-blog-featured-section style="padding-top:clamp(32px,5vw,56px)">
         <div class="section-wrap">
           <a class="feat reveal" href={`/blog/${featured.slug}`} data-blog-featured data-blog-slug={featured.slug}>
-            <div class="feat__media"><img src={featured.img} alt={featured.heroCaption || featured.title} loading="lazy" /></div>
+            <div class="feat__media"><img src={featured.img} alt={featured.heroCaption || featured.title} fetchpriority="high" /></div>
             <div class="feat__body">
               <div class="post-meta"><span class="post-cat">{featured.category}</span><span>{featured.readTime}</span><span>{featured.dateShort}</span></div>
               <h2>{featured.title}</h2>

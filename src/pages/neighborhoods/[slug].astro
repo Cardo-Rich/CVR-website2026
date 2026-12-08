@@ -81,7 +81,7 @@ const cheatIcons = [
   <main data-nh-detail={n.slug} data-cms="neighborhood-detail">
     <!-- HERO -->
     <section class="phero" data-screen-label="Hero">
-      <img class="phero__bg" src={n.img} alt={`${n.name}, San Diego`} data-nh-img />
+      <img class="phero__bg" fetchpriority="high" src={n.img} alt={`${n.name}, San Diego`} data-nh-img />
       <div class="phero__overlay"></div>
       <div class="phero__inner narrow">
         <p class="eyebrow">Vacation rental management · <span data-nh-name>{n.name}</span></p>
