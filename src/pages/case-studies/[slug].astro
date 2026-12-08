@@ -98,8 +98,8 @@ const metaDesc = baseDesc.length < 120
 
       <div class="cspost-gallery reveal">
         <div class="cspost-gallery__grid">
-          {c.gallery.map((src) => (
-            <figure><img src={src} alt={`${c.name}, ${c.neighborhood}`} loading="lazy" /></figure>
+          {c.gallery.map((src, i) => (
+            <figure><img src={src} alt={`${c.name}, ${c.neighborhood}`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} /></figure>
           ))}
         </div>
       </div>
