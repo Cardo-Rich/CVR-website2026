@@ -5,7 +5,7 @@ add ideas, or strike ones he does not want.
 
 ## Audience balance (last 10 posts)
 
-Owner: 5 · Guest: 5 (last 10 posts, Nov 16 to Dec 7; Thu Dec 10 is an owner post, then the three-part guest series)
+Owner: 5 · Guest: 5 (last 10 posts, Nov 20 to Dec 10; next: the three-part guest series, then the Thu Dec 24 owner post)
 
 Pace (Rich, Dec 2, 2026): 2 posts a week, Monday and Thursday, plus one SEO fix every day.
 
@@ -26,10 +26,11 @@ Pace (Rich, Dec 2, 2026): 2 posts a week, Monday and Thursday, plus one SEO fix 
 | Wed Dec 2 | How to spot a fake booking message or payment link before a San Diego stay (general; verify against Airbnb and FTC pages; no names, no platform blame) | Guest | No | Published (/blog/how-to-spot-a-fake-vacation-rental-booking-message) |
 | Thu Dec 3 | Point Loma visitor guide (Cabrillo, Liberty Station, Shelter Island; verify hours with NPS and venue sites) | Guest | No | Published (/blog/point-loma-san-diego-visitor-guide) |
 | Mon Dec 7 | Getting a San Diego vacation rental ready for El Niño rain: an owner's checklist (swapped in: Coronado's minimum-stay rule could not be confirmed from the municipal code today; Coronado moved to backlog) | Owner | No | Published (/blog/el-nino-rain-checklist-san-diego-vacation-rental) |
-| Thu Dec 10 | Who files and pays San Diego TOT when a manager runs your rental (verify every detail on sandiego.gov public pages; no Cardo account details). Possible swap: what the Dec 8 City Council hearing decided on STRO ordinance amendments (asked Rich Dec 5) | Owner | Topic call (asked Dec 5) | Planned |
+| Thu Dec 10 | Who files and pays San Diego TOT when a manager runs your rental (council-hearing swap not used: the City had not posted the Dec 8 outcome on sandiego.gov) | Owner | Topic call (no answer) | Published (/blog/who-files-san-diego-tot-when-a-manager-runs-your-rental) |
 | Mon Dec 14 | Displaced-housing series 1/3: temporary housing during a home insurance claim in San Diego, how ALE works (Rich's request; follow docs/seo-autopilot/displaced-housing-keywords.md; CDI primary sources, not-advice line) | Guest | No | Planned |
 | Thu Dec 17 | Displaced-housing series 2/3: where to stay after a fire, flood or water damage in San Diego, a family checklist (brief in displaced-housing-keywords.md) | Guest | No | Planned |
 | Mon Dec 21 | Displaced-housing series 3/3: where to live during a San Diego home remodel, hotel vs. furnished home vs. monthly lease (brief in displaced-housing-keywords.md) | Guest | No | Planned |
+| Thu Dec 24 | What the City Council's Dec 8 STRO amendments change for owners (only once sandiego.gov posts the adopted ordinance or results; news reports a 5-2 vote, 275-day home-share rule, tenant-protection affidavit, boats/tents ban, but none of that is on a City page yet). Fallback: Vrbo Rate Match (Vrbo primary sources) | Owner | No | Planned |
 
 ## Backlog
 
@@ -37,13 +38,13 @@ Starter ideas from `docs/seo-aeo-strategy.md` and gaps in the current Journal
 (heavy on case studies, light on guest content):
 
 - Owner: San Diego revenue benchmarks by neighborhood, 2026
-- Owner (timely): San Diego City Council hearing Tue Dec 8, 2 PM, agenda item 331, amendments to the STRO ordinance (primary residence eligibility, host responsibilities, nuisance and enforcement, proof the property is authorized for residential use), per an industry newsletter in Rich's inbox Dec 5. Write only from sandiego.gov documents (agenda, staff report, council action); report, don't advocate. Proposed for Thu Dec 10 if Rich agrees and the city has posted the outcome.
+- Scheduled Thu Dec 24 (if the City posts the outcome): San Diego City Council hearing Tue Dec 8, 2 PM, agenda item 331, amendments to the STRO ordinance (primary residence eligibility, host responsibilities, nuisance and enforcement, proof the property is authorized for residential use), per an industry newsletter in Rich's inbox Dec 5. Write only from sandiego.gov documents (agenda, staff report, council action); report, don't advocate. Proposed for Thu Dec 10 if Rich agrees and the city has posted the outcome.
 - Done Dec 7: winter rain checks became the El Niño rain checklist post.
 - Owner: Coronado short-term rental rules (moved from Dec 7). Needs (1) the zoning title of the Coronado Municipal Code read directly (codepublishing index was blocked Dec 7; TOT chapter 16.12 verified: 10%, transient = 25 consecutive days or less, monthly returns, registration within 30 days) and (2) Rich's call, asked Dec 7, because /neighborhoods/coronado markets nightly rates.
 - Owner: Oceanside, Carlsbad, Encinitas, Del Mar rules (one short page each; Coronado scheduled Dec 7)
 - Guest: Neighborhood guide for North Park (Ocean Beach published Nov 27, Point Loma scheduled Dec 4)
 - Done Dec 2 (PR #108): the dog post's Dog Beach section now links to the Ocean Beach guide.
-- Scheduled Thu Dec 10: Who files and pays San Diego TOT when a manager runs your rental (the City Treasurer now has management companies remit for all managed homes under one PM TOT certificate on a summary return, per a Nov 19, 2026 Treasurer notice in Rich's inbox). Verify every detail on sandiego.gov public pages first; no Cardo account details.
+- Done Dec 10: Who files and pays San Diego TOT when a manager runs your rental (the City Treasurer now has management companies remit for all managed homes under one PM TOT certificate on a summary return, per a Nov 19, 2026 Treasurer notice in Rich's inbox). Verify every detail on sandiego.gov public pages first; no Cardo account details.
 - Owner: Vrbo's new Rate Match program (forwarded industry notice in Rich's inbox Dec 8): what it asks of hosts and how it affects direct-booking pricing. Verify every detail on Vrbo's own help or partner pages first.
 - Owner: Airbnb's new house rules policy (7 standard rules, the rest move to "Additional rules"; effective Nov 20, 2026 per a Guesty notice in Slack): what owners should change. Verify every detail against Airbnb's own help pages first.
 
@@ -57,7 +58,7 @@ Starter ideas from `docs/seo-aeo-strategy.md` and gaps in the current Journal
 | Asked | For post date | Question | Answer |
 |---|---|---|---|
 | Nov 9 | Wed Nov 11 | Any anonymized owner story about selling/buying a home and the STRO license not transferring? | No answer; published from city rules alone |
-| Dec 5 | Thu Dec 10 | Swap Thu's TOT post for a report on what the Dec 8 council hearing decided on the STRO amendments (sandiego.gov sources only), moving TOT to Thu Dec 24? Default if no answer: write it only if the city has posted the outcome, else keep TOT. | |
+| Dec 5 | Thu Dec 10 | Swap Thu's TOT post for a report on what the Dec 8 council hearing decided on the STRO amendments (sandiego.gov sources only), moving TOT to Thu Dec 24? Default if no answer: write it only if the city has posted the outcome, else keep TOT. | No answer; City had not posted the outcome Dec 10, so TOT ran. Council post moved to Thu Dec 24. |
 | Dec 7 | Backlog (no date) | Coronado rules post: the city appears to restrict rentals of under about 26 days in residential zones, while /neighborhoods/coronado advertises nightly rates. Write it, and how should Cardo's own Coronado homes be described? | |
 | Nov 23 | Any day (site fix) | Which guest review count is current: 2,000+ (site default description, Organization schema) or 3,500+ (/reviews)? | Rich, Nov 30: 3,500+. Done Dec 1 (PR #106). |
 
@@ -65,6 +66,7 @@ Starter ideas from `docs/seo-aeo-strategy.md` and gaps in the current Journal
 
 From a first look on Nov 8, 2026 (re-checked Nov 9):
 
+- Done Dec 10: today's TOT post had no link from an owner page; /owners/san-diego-stro-license (Keep filings current) and /owners/switch (Journal list) now link it (PR #124, preview checked). Full live crawl of 60 sitemap pages: all 200, no broken internal links, no new title/meta/H1 issues; the only em dashes in rendered copy sit inside verbatim guest review quotes (left as quoted). Found: a Journal `dateModified` field cannot be added from the site alone, because `cleanArticle` in functions/src/article.ts (Firebase functions, off limits) whitelists article fields; needs Rich or an interactive session. Next candidates: North Park guide idea; Coronado page copy (needs Rich).
 - Done Dec 9: first outbound-link check of all 60 sitemap pages (89 external links). The El Niño post cited the City's storm water FAQ (sandiego.gov/stormwater/services/svcsfaqs), now 404 after a Stormwater site restructure (stormdrainmaint also 404); the drains bullet now rests on the El Niño page checklist and links the live /stormwater/services page; easement quote and Development Services number dropped (PR #122). Inconclusive, not changed: consumer.ftc.gov returns 403/404 to automated requests even at its homepage (fake-booking post links two FTC pages), and sandiego.org, libertypublicmarketsd.com, thinkplaycreate.org and coronado.ca.us return 403 to bots. Re-run the outbound check monthly; a real browser check of the two FTC links would settle them. Next candidates: Journal dateModified field; North Park neighborhood guide idea.
 - Done Dec 8: no page told the browser which image is its main (LCP) image, and the /blog featured image and first case-study photo were lazy-loaded; Journal heroes, every phero__bg page hero, the /blog featured image and the first case-study photo now carry fetchpriority="high" (lazy removed on the two) (PR #121, preview pages 200 with the attribute). Crawl of 60 sitemap URLs: no missing alt text; page heroes already reserve space with aspect-ratio, so no layout shift from missing width/height. Next candidates: Journal dateModified field; /contact, /realtor-referral, /become-a-vendor have no page-level schema (low value; forms nearby, leave unless Rich wants it); North Park neighborhood guide idea.
 - Done Dec 7: /owners/home-designs linked no Journal posts; its intro now links the five design choices post and the turnovers post (PR #120, preview page 200 at phone width, both links 200, spaces intact). Next candidates: Journal dateModified field; North Park neighborhood guide idea; /neighborhoods/coronado copy vs. Coronado's rental rules (needs Rich).
