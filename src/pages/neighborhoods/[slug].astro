@@ -5,19 +5,35 @@ import Footer from '../../components/sections/Footer.astro';
 import { getNeighborhoods } from '../../lib/content/neighborhoods';
 import { getPublishedCaseStudies } from '../../lib/content/case-studies';
 import { getPublishedArticles } from '../../lib/content/articles';
+import { isGuestArticle } from '../../lib/content/related';
 
 export async function getStaticPaths() {
+  // Owner guides that hold for any market Cardo serves (no city-specific rules).
+  // Kept inside getStaticPaths: Astro runs it in its own scope.
+  const EVERGREEN_OWNER_GUIDES = [
+    'what-your-san-diego-home-could-earn-2026',
+    'five-design-choices-that-lift-your-nightly-rate',
+    'turnovers-that-protect-five-star-reviews',
+  ];
   const neighborhoods = await getNeighborhoods();
   const caseStudies = await getPublishedCaseStudies();
   const articles = await getPublishedArticles();
   return neighborhoods.map((n, i) => {
     // Case study located in this market (real relationship via `neighborhood`).
     const marketCase = caseStudies.find((cs) => cs.neighborhood === n.name) ?? null;
-    // Journal guides that name this market, padded with general owner guides so
-    // every market page has 2 relevant reads to link to.
-    const named = articles.filter((a) => `${a.title} ${a.excerpt}`.includes(n.name));
-    const general = articles.filter((a) => a.category !== 'Case studies' && !named.includes(a));
-    const guides = [...named, ...general].slice(0, 2);
+    // Journal guides that name this market (owner posts first; skip the Journal
+    // copy of a case study the page already features), padded with evergreen
+    // owner guides that apply in every market. The padding used to be "newest
+    // posts", which put City of San Diego tax and storm posts on the Carlsbad,
+    // Encinitas and Coronado pages and changed with every new post.
+    const named = articles
+      .filter((a) => `${a.title} ${a.excerpt}`.includes(n.name))
+      .filter((a) => !(marketCase && a.category === 'Case studies'))
+      .sort((x, y) => Number(isGuestArticle(x)) - Number(isGuestArticle(y)));
+    const evergreen = EVERGREEN_OWNER_GUIDES
+      .map((slug) => articles.find((a) => a.slug === slug))
+      .filter((a): a is (typeof articles)[number] => !!a && !named.includes(a));
+    const guides = [...named, ...evergreen].slice(0, 2);
     return {
       params: { slug: n.slug },
       props: {
