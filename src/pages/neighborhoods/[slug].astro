@@ -21,14 +21,18 @@ export async function getStaticPaths() {
   return neighborhoods.map((n, i) => {
     // Case study located in this market (real relationship via `neighborhood`).
     const marketCase = caseStudies.find((cs) => cs.neighborhood === n.name) ?? null;
-    // Journal guides that name this market (owner posts first; skip the Journal
-    // copy of a case study the page already features), padded with evergreen
+    // Journal guides that name this market (owner posts first; no Journal
+    // case-study posts), padded with evergreen
     // owner guides that apply in every market. The padding used to be "newest
     // posts", which put City of San Diego tax and storm posts on the Carlsbad,
     // Encinitas and Coronado pages and changed with every new post.
     const named = articles
       .filter((a) => `${a.title} ${a.excerpt}`.includes(n.name))
-      .filter((a) => !(marketCase && a.category === 'Case studies'))
+      // Never Journal case-study posts: their titles name a market that does
+      // not always match the case study's own `neighborhood` (e.g. the Mt
+      // Ainsworth post says Coronado, the case study says Clairemont). The
+      // feature card above links a case study only on a real neighborhood match.
+      .filter((a) => a.category !== 'Case studies')
       .sort((x, y) => Number(isGuestArticle(x)) - Number(isGuestArticle(y)));
     const evergreen = EVERGREEN_OWNER_GUIDES
       .map((slug) => articles.find((a) => a.slug === slug))
