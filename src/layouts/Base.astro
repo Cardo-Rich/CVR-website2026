@@ -87,10 +87,11 @@ const orgSchema = {
     'https://www.facebook.com/CardoVacationRentals/',
     'https://www.linkedin.com/company/cardorentals',
   ],
+  // Must match the rating and count shown to visitors (menu: "4.9 · 3,500+").
   aggregateRating: {
     '@type': 'AggregateRating',
-    ratingValue: '5',
-    reviewCount: '2000',
+    ratingValue: '4.9',
+    reviewCount: '3500',
   },
 };
 const orgSchemaJson = JSON.stringify(orgSchema);
