@@ -52,8 +52,10 @@ const jsonLd = JSON.stringify({
   image: a.img ? [new URL(a.img, 'https://cardorentals.com').href] : undefined,
   datePublished: isoDate,
   dateModified: isoDate,
-  author: { '@type': 'Organization', name: a.author?.name || 'Cardo Vacation Rentals', url: 'https://cardorentals.com' },
-  publisher: { '@type': 'Organization', name: 'Cardo Vacation Rentals', logo: { '@type': 'ImageObject', url: 'https://cardorentals.com/assets/logo-horizontal-color.png' } },
+  // The @id ties author and publisher to the sitewide business entity
+  // (Base.astro, #organization), so search engines read one Cardo, not three.
+  author: { '@type': 'Organization', ...(!a.author?.name || a.author.name === 'Cardo Vacation Rentals' ? { '@id': 'https://cardorentals.com/#organization' } : {}), name: a.author?.name || 'Cardo Vacation Rentals', url: 'https://cardorentals.com' },
+  publisher: { '@type': 'Organization', '@id': 'https://cardorentals.com/#organization', name: 'Cardo Vacation Rentals', logo: { '@type': 'ImageObject', url: 'https://cardorentals.com/assets/logo-horizontal-color.png' } },
   mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
   articleSection: a.category,
 });

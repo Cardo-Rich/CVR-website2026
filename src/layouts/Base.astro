@@ -51,7 +51,9 @@ const orgSchema = {
     'Design-led short-term rental management on the San Diego coast. A 5-star Airbnb Superhost since 2013 with 3,500+ guest reviews.',
   url: siteOrigin,
   telephone: company.phoneHref,
-  image: imageUrl,
+  // A fixed business photo, not the page's share image, so every page
+  // describes the same business the same way.
+  image: `${siteOrigin}/assets/og/og-default.jpg`,
   logo: `${siteOrigin}/assets/logo-horizontal-color.png`,
   priceRange: '$$$',
   areaServed: [
