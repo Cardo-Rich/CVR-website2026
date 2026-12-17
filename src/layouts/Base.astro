@@ -3,6 +3,7 @@ import '../styles/styles.css';
 import '../styles/site.css';
 import '../styles/menu.css';
 import { company } from '../data/site';
+import { publicImageSize } from '../lib/imageSize';
 
 interface Props {
   title?: string;
@@ -39,6 +40,9 @@ const {
 const siteOrigin = Astro.site?.origin ?? 'https://cardorentals.com';
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteOrigin).href;
 const imageUrl = new URL(image, siteOrigin).href;
+// Declare the share image's real size (photos are mostly 3:2, not 1200x630);
+// omit it when the file cannot be read, e.g. an external image.
+const imageSize = publicImageSize(image);
 
 // Site-wide organization schema — helps Google/AI answer engines understand who
 // Cardo is, the service area, and the 5-star track record. Rendered once per page.
@@ -141,8 +145,8 @@ const orgSchemaJson = JSON.stringify(orgSchema);
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    {imageSize && <meta property="og:image:width" content={String(imageSize.width)} />}
+    {imageSize && <meta property="og:image:height" content={String(imageSize.height)} />}
     <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:locale" content="en_US" />
     {type === 'article' && publishedTime && (
