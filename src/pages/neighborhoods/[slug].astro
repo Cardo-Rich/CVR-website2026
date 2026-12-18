@@ -182,7 +182,7 @@ const cheatIcons = [
               <img src={marketCase.cardImg} alt={marketCase.name} loading="lazy" decoding="async" />
               <div class="nh-related__b">
                 <span class="nh-related__cat">Case study · {n.name}</span>
-                <h4>{marketCase.name}</h4>
+                <h3>{marketCase.name}</h3>
                 <p>{marketCase.hook}</p>
               </div>
             </a>
@@ -192,7 +192,7 @@ const cheatIcons = [
               <img src={g.img} alt={g.title} loading="lazy" decoding="async" />
               <div class="nh-related__b">
                 <span class="nh-related__cat">{g.category}</span>
-                <h4>{g.title}</h4>
+                <h3>{g.title}</h3>
               </div>
             </a>
           ))}
@@ -260,7 +260,7 @@ const cheatIcons = [
   .nh-related__card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
   .nh-related__b { padding: 18px 20px 22px; }
   .nh-related__cat { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-deep); font-weight: 600; }
-  .nh-related__b h4 { font-family: var(--font-display); font-weight: 500; font-size: 1.18rem; color: var(--ink); margin: 8px 0 0; line-height: 1.25; }
+  .nh-related__b h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.18rem; color: var(--ink); margin: 8px 0 0; line-height: 1.25; }
   .nh-related__b p { font-size: .95rem; color: var(--muted); line-height: 1.55; margin: 10px 0 0; }
   .nh-related__card.is-feature { grid-row: span 1; }
   @media (max-width: 860px) { .nh-related { grid-template-columns: 1fr; } }
