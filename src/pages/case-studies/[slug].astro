@@ -177,7 +177,7 @@ const metaDesc = baseDesc.length < 120
               <img src={r.cardImg} alt={r.name} loading="lazy" />
               <div class="rpost__b">
                 <span class="rpost__cat">Case study · {r.neighborhood}</span>
-                <h4>{r.name}</h4>
+                <h3>{r.name}</h3>
               </div>
             </a>
           ))}
@@ -296,6 +296,6 @@ const metaDesc = baseDesc.length < 120
   .rpost img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
   .rpost__b { padding: 22px; }
   .rpost__cat { color: var(--rose); font-size: .74rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
-  .rpost__b h4 { font-family: var(--font-display); font-weight: 500; font-size: 1.18rem; margin: 6px 0 0; color: var(--ink); }
+  .rpost__b h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.18rem; margin: 6px 0 0; color: var(--ink); }
   @media (max-width: 820px) { .related__grid { grid-template-columns: 1fr; max-width: 460px; } }
 </style>
