@@ -52,7 +52,7 @@ export async function getStaticPaths() {
   });
 }
 const { n, others, all, marketCase, guides } = Astro.props;
-// "Other areas" cards show at most ~420px wide (full width under 620px), so
+// "Other areas" cards show at most ~390px wide (full width under 620px), so
 // they use the 800px copy of each hero photo when one exists, with the full
 // photo offered for wide, high-density screens.
 const cardImage = (src: string) => {
@@ -62,7 +62,7 @@ const cardImage = (src: string) => {
   return {
     src: small,
     srcset: `${small} 800w, ${src} ${full.width}w`,
-    sizes: '(max-width: 620px) 100vw, (max-width: 900px) 50vw, 420px',
+    sizes: '(max-width: 620px) 100vw, (max-width: 900px) 50vw, 390px',
   };
 };
 const nav = [
