@@ -6,6 +6,7 @@ import { getNeighborhoods } from '../../lib/content/neighborhoods';
 import { getPublishedCaseStudies } from '../../lib/content/case-studies';
 import { getPublishedArticles } from '../../lib/content/articles';
 import { isGuestArticle } from '../../lib/content/related';
+import { publicImageSize, publicImageVariant } from '../../lib/imageSize';
 
 export async function getStaticPaths() {
   // Owner guides that hold for any market Cardo serves (no city-specific rules).
@@ -51,6 +52,19 @@ export async function getStaticPaths() {
   });
 }
 const { n, others, all, marketCase, guides } = Astro.props;
+// "Other areas" cards show at most ~420px wide (full width under 620px), so
+// they use the 800px copy of each hero photo when one exists, with the full
+// photo offered for wide, high-density screens.
+const cardImage = (src: string) => {
+  const small = publicImageVariant(src, 800);
+  const full = publicImageSize(src);
+  if (!small || !full || full.width <= 800) return { src, srcset: undefined, sizes: undefined };
+  return {
+    src: small,
+    srcset: `${small} 800w, ${src} ${full.width}w`,
+    sizes: '(max-width: 620px) 100vw, (max-width: 900px) 50vw, 420px',
+  };
+};
 const nav = [
   { label: 'For Owners', href: '/owners' },
   { label: 'Design', href: '/home-designs' },
@@ -207,7 +221,7 @@ const cheatIcons = [
         <div class="nh-index">
           {others.map((o) => (
             <a class="nh-card reveal" href={`/neighborhoods/${o.slug}`}>
-              <img src={o.img} alt={o.name} loading="lazy" />
+              <img {...cardImage(o.img)} alt={o.name} loading="lazy" decoding="async" />
               <div class="nh-card__scrim"></div>
               <div class="nh-card__label"><div class="nh-card__name">{o.name}</div><div class="nh-card__note">{o.note}</div></div>
             </a>

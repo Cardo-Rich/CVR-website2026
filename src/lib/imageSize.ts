@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
@@ -32,4 +32,19 @@ export function publicImageSize(src: string): { width: number; height: number } 
     }
   }
   return null;
+}
+
+/**
+ * A smaller copy of a public/ photo for card-sized slots: `photo-1600.jpg`
+ * becomes `photo-800.jpg` when that file exists. Returns null when there is
+ * no such file (CMS-edited or external images), so callers keep the original.
+ */
+export function publicImageVariant(src: string, width: number): string | null {
+  if (!src || !src.startsWith('/') || src.startsWith('//')) return null;
+  const clean = src.split(/[?#]/)[0];
+  const m = clean.match(/^(.*?)(?:-\d{3,4})?\.(jpe?g|png|webp)$/i);
+  if (!m) return null;
+  const candidate = `${m[1]}-${width}.${m[2]}`;
+  if (candidate === clean) return null;
+  return existsSync(join(process.cwd(), 'public', decodeURIComponent(candidate))) ? candidate : null;
 }
