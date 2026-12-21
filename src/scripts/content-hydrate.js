@@ -189,13 +189,23 @@ export function hydrateNeighborhoodIndex(items) {
   if (!grid || !Array.isArray(items)) return;
   var shown = items.filter(function (n) { return n && n.slug && n.name; });
   if (!shown.length) return;
+  // Keep the build's card-sized image (800px copy + srcset) for any card whose
+  // photo is unchanged in the CMS; a new or edited photo uses its own URL.
+  var baked = {};
+  grid.querySelectorAll('img[data-full-src]').forEach(function (im) {
+    baked[im.getAttribute('data-full-src')] = { src: im.getAttribute('src'), srcset: im.getAttribute('srcset'), sizes: im.getAttribute('sizes') };
+  });
   grid.innerHTML = '';
   shown.forEach(function (n) {
     var a = document.createElement('a');
     a.className = 'nh-card reveal is-in';
     a.href = '/neighborhoods/' + n.slug;
     a.setAttribute('data-nh-id', n.slug);
-    var img = document.createElement('img'); img.src = n.img || ''; img.alt = n.name; img.loading = 'lazy';
+    var img = document.createElement('img'); img.alt = n.name; img.loading = 'lazy'; img.decoding = 'async';
+    var b = n.img && baked[n.img];
+    if (b && b.srcset) { img.srcset = b.srcset; if (b.sizes) img.sizes = b.sizes; }
+    img.src = (b && b.src) || n.img || '';
+    if (n.img) img.setAttribute('data-full-src', n.img);
     var scrim = document.createElement('div'); scrim.className = 'nh-card__scrim';
     var label = document.createElement('div'); label.className = 'nh-card__label';
     var nm = document.createElement('div'); nm.className = 'nh-card__name'; nm.textContent = n.name;
