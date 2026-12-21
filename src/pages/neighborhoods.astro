@@ -3,8 +3,24 @@ import Base from '../layouts/Base.astro';
 import MarketingHeader from '../components/sections/MarketingHeader.astro';
 import Footer from '../components/sections/Footer.astro';
 import { getNeighborhoods } from '../lib/content/neighborhoods';
+import { publicImageSize, publicImageVariant } from '../lib/imageSize';
 
 const neighborhoods = await getNeighborhoods();
+
+// Index cards show at most ~390px wide (full width under 620px), so they use
+// the 800px copy of each hero photo when one exists, with the full photo
+// offered for wide, high-density screens. data-full-src keeps the original so
+// the client hydration (content-hydrate.js) can reuse these attributes.
+const cardImage = (src: string) => {
+  const small = publicImageVariant(src, 800);
+  const full = publicImageSize(src);
+  if (!small || !full || full.width <= 800) return { src, srcset: undefined, sizes: undefined };
+  return {
+    src: small,
+    srcset: `${small} 800w, ${src} ${full.width}w`,
+    sizes: '(max-width: 620px) 100vw, (max-width: 900px) 50vw, 390px',
+  };
+};
 
 const nav = [
   { label: 'For Owners', href: '/owners' },
@@ -56,7 +72,7 @@ const pageSchema = JSON.stringify({
         <div class="nh-index" data-nh-grid data-cms="neighborhoods">
           {neighborhoods.map((n) => (
             <a class="nh-card reveal" href={`/neighborhoods/${n.slug}`} data-nh-id={n.slug}>
-              <img src={n.img} alt={n.name} loading="lazy" />
+              <img {...cardImage(n.img)} data-full-src={n.img} alt={n.name} loading="lazy" decoding="async" />
               <div class="nh-card__scrim"></div>
               <div class="nh-card__label"><div class="nh-card__name">{n.name}</div><div class="nh-card__note">{n.note}</div></div>
             </a>
