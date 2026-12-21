@@ -5,7 +5,7 @@ add ideas, or strike ones he does not want.
 
 ## Audience balance (last 10 posts)
 
-Owner: 3 · Guest: 7 (last 10 posts, Nov 27 to Dec 21; series done; next two owner posts Thu Dec 24 and Mon Dec 28, then guest Thu Dec 31)
+Owner: 4 · Guest: 6 (last 10 posts, Nov 25 to Dec 21; series done; next two owner posts Thu Dec 24 and Mon Dec 28, then guest Thu Dec 31)
 
 Pace (Rich, Dec 2, 2026): 2 posts a week, Monday and Thursday, plus one SEO fix every day.
 
