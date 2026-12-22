@@ -311,12 +311,23 @@ export function hydrateBlogIndex(items) {
     var fP = feat.querySelector('.feat__body > p'); if (fP) fP.textContent = featured.excerpt || '';
   }
   var scope = scopeAttr(grid);
+  // Keep the build's card-sized image (800px copy + srcset) for any card whose
+  // photo is unchanged in the CMS; a new or edited photo uses its own URL.
+  var baked = {};
+  grid.querySelectorAll('img[data-full-src]').forEach(function (im) {
+    baked[im.getAttribute('data-full-src')] = { src: im.getAttribute('src'), srcset: im.getAttribute('srcset'), sizes: im.getAttribute('sizes') };
+  });
   grid.innerHTML = '';
   rest.forEach(function (p) {
     var a = document.createElement('a');
     a.className = 'post reveal is-in'; a.href = '/blog/' + p.slug; a.setAttribute('data-blog-slug', p.slug);
     var media = document.createElement('div'); media.className = 'post__media';
-    var img = document.createElement('img'); img.src = p.img || ''; img.alt = p.title; img.loading = 'lazy'; media.appendChild(img);
+    var img = document.createElement('img'); img.alt = p.heroCaption || p.title; img.loading = 'lazy'; img.decoding = 'async';
+    var b = p.img && baked[p.img];
+    if (b && b.srcset) { img.srcset = b.srcset; if (b.sizes) img.sizes = b.sizes; }
+    img.src = (b && b.src) || p.img || '';
+    if (p.img) img.setAttribute('data-full-src', p.img);
+    media.appendChild(img);
     var body = document.createElement('div'); body.className = 'post__body';
     var meta = document.createElement('div'); meta.className = 'post-meta';
     var cat = document.createElement('span'); cat.className = 'post-cat'; cat.textContent = p.category || '';

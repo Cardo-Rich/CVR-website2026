@@ -4,10 +4,16 @@ import MarketingHeader from '../components/sections/MarketingHeader.astro';
 import Footer from '../components/sections/Footer.astro';
 import { categories, categoryGroups } from '../data/blog';
 import { getPublishedArticles } from '../lib/content/articles';
+import { cardImageAttrs } from '../lib/imageSize';
 
 const articles = await getPublishedArticles();
 const featured = articles.find((a) => a.featured);
 const rest = articles.filter((a) => !a.featured);
+
+// Grid cards show at most ~390px wide (full width under 600px), so they use
+// the 800px copy of each photo when one exists. data-full-src keeps the
+// original so hydrateBlogIndex (content-hydrate.js) can reuse these attributes.
+const postSizes = '(max-width: 600px) 100vw, (max-width: 900px) 50vw, 390px';
 
 const nav = [
   { label: 'For Owners', href: '/owners' },
@@ -96,7 +102,7 @@ const pageSchema = JSON.stringify({
         <div class="posts" data-blog-grid>
           {rest.map((p) => (
             <a class="post reveal" href={`/blog/${p.slug}`} data-blog-slug={p.slug}>
-              <div class="post__media"><img src={p.img} alt={p.heroCaption || p.title} loading="lazy" /></div>
+              <div class="post__media"><img {...cardImageAttrs(p.img, postSizes)} data-full-src={p.img} alt={p.heroCaption || p.title} loading="lazy" decoding="async" /></div>
               <div class="post__body">
                 <div class="post-meta"><span class="post-cat">{p.category}</span><span>{p.readTime}</span></div>
                 <h3>{p.title}</h3>
