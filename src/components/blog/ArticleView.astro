@@ -3,6 +3,7 @@
 // "keep reading" strip. Shared by the live page (/blog/[slug]) and the
 // unlisted draft preview (/blog/preview/[key]) so both render identically.
 import type { Article } from '../../data/blog';
+import { cardImageAttrs } from '../../lib/imageSize';
 
 interface RelatedCard { slug: string; title: string; category: string; img: string }
 interface Area { slug: string; name: string }
@@ -17,6 +18,10 @@ interface Props {
   previewNote?: string;
 }
 const { a, related, areas, isGuestGuide, previewNote } = Astro.props;
+// "Keep reading" cards are about 380px wide (one column up to 460px under
+// 820px, minus the 24px side padding on phones), so they use the 800px
+// copy of each photo when one exists.
+const relatedSizes = '(max-width: 508px) calc(100vw - 48px), (max-width: 820px) 460px, 390px';
 ---
 
 <article data-screen-label="Article" data-cms="blog-article" data-blog-detail={a.slug} data-blog-preview={previewNote ? '' : undefined}>
@@ -84,7 +89,7 @@ const { a, related, areas, isGuestGuide, previewNote } = Astro.props;
     <div class="related__grid">
       {related.map((r) => (
         <a class="rpost" href={`/blog/${r.slug}`}>
-          <img src={r.img} alt="" loading="lazy" />
+          <img {...cardImageAttrs(r.img, relatedSizes)} alt="" loading="lazy" decoding="async" />
           <div class="rpost__b">
             <span class="post-cat" style="color:var(--rose);font-size:.74rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase">{r.category}</span>
             <h3>{r.title}</h3>

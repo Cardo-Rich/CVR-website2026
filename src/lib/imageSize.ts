@@ -48,3 +48,16 @@ export function publicImageVariant(src: string, width: number): string | null {
   if (candidate === clean) return null;
   return existsSync(join(process.cwd(), 'public', decodeURIComponent(candidate))) ? candidate : null;
 }
+
+/**
+ * src/srcset/sizes for a card-sized slot: the 800px copy of a public/ photo
+ * as src, with the full photo offered in srcset for wide, high-density
+ * screens. Falls back to the original alone when there is no 800px copy or
+ * the photo is already 800px wide or less.
+ */
+export function cardImageAttrs(src: string, sizes: string): { src: string; srcset?: string; sizes?: string } {
+  const small = publicImageVariant(src, 800);
+  const full = publicImageSize(src);
+  if (!small || !full || full.width <= 800) return { src };
+  return { src: small, srcset: `${small} 800w, ${src} ${full.width}w`, sizes };
+}
