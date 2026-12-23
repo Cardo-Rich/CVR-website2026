@@ -22,6 +22,11 @@ const { a, related, areas, isGuestGuide, previewNote } = Astro.props;
 // 820px, minus the 24px side padding on phones), so they use the 800px
 // copy of each photo when one exists.
 const relatedSizes = '(max-width: 508px) calc(100vw - 48px), (max-width: 820px) 460px, 390px';
+// The hero spans the container (1180px) minus 24px padding each side, so
+// phones get the 800px copy of the photo when one exists and wider or
+// denser screens the full photo. data-full-src lets the CMS refresh keep
+// these attributes when the photo is unchanged.
+const heroSizes = '(max-width: 1180px) calc(100vw - 48px), 1132px';
 ---
 
 <article data-screen-label="Article" data-cms="blog-article" data-blog-detail={a.slug} data-blog-preview={previewNote ? '' : undefined}>
@@ -45,7 +50,7 @@ const relatedSizes = '(max-width: 508px) calc(100vw - 48px), (max-width: 820px) 
 
   <div class="art-hero">
     <figure>
-      <img src={a.img} alt={a.heroCaption || a.title} fetchpriority="high" data-blog-img />
+      <img {...cardImageAttrs(a.img, heroSizes)} data-full-src={a.img} alt={a.heroCaption || a.title} fetchpriority="high" data-blog-img />
       <figcaption data-blog-caption>{a.heroCaption}</figcaption>
     </figure>
   </div>
