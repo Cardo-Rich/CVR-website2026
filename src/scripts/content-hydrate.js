@@ -360,7 +360,16 @@ export function hydrateBlogArticle(items) {
   set('[data-blog-author]', a.author && a.author.name);
   set('[data-blog-meta]', (a.dateFull || '') + ' · ' + (a.readTime || ''));
   set('[data-blog-caption]', a.heroCaption);
-  var img = art.querySelector('[data-blog-img]'); if (img && a.img) { img.src = a.img; img.alt = a.heroCaption || a.title; }
+  var img = art.querySelector('[data-blog-img]');
+  if (img && a.img) {
+    // Keep the build's 800px src/srcset when the CMS photo is the same one;
+    // a new photo replaces them, since the baked srcset names the old file.
+    if (img.getAttribute('data-full-src') !== a.img) {
+      img.removeAttribute('srcset'); img.removeAttribute('sizes');
+      img.src = a.img; img.setAttribute('data-full-src', a.img);
+    }
+    img.alt = a.heroCaption || a.title;
+  }
   var body = art.querySelector('[data-blog-body]'); if (body && typeof a.bodyHtml === 'string') body.innerHTML = a.bodyHtml;
 }
 
