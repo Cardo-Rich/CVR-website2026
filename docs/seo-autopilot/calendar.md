@@ -5,7 +5,7 @@ add ideas, or strike ones he does not want.
 
 ## Audience balance (last 10 posts)
 
-Owner: 5 · Guest: 5 (last 10 posts, Nov 30 to Dec 28; next: guest Thu Dec 31, owner Mon Jan 4, guest Thu Jan 7)
+Owner: 4 · Guest: 6 (last 10 posts, Dec 2 to Dec 31; next: owner Mon Jan 4, guest Thu Jan 7, owner Mon Jan 11)
 
 Pace (Rich, Dec 2, 2026): 2 posts a week, Monday and Thursday, plus one SEO fix every day.
 
@@ -32,15 +32,17 @@ Pace (Rich, Dec 2, 2026): 2 posts a week, Monday and Thursday, plus one SEO fix 
 | Mon Dec 21 | Displaced-housing series 3/3: where to live during a San Diego home remodel, hotel vs. furnished home vs. monthly lease (brief in displaced-housing-keywords.md) | Guest | No | Published (/blog/where-to-live-during-a-home-remodel-san-diego) |
 | Thu Dec 24 | Vrbo Rate Match: what it does to your price and how to check your setting (fallback: sandiego.gov still shows only the Dec 7 preview of the council STRO item, no outcome; council post moved to Mon Jan 4) | Owner | No | Published (/blog/vrbo-rate-match-what-san-diego-owners-should-know) |
 | Mon Dec 28 | Airbnb's house rules change (7 standard rules, the rest under "Additional rules"): what San Diego owners should update (Airbnb help pages only; Airbnb's pages call the second section "Requests", not "Additional rules") | Owner | No | Published (/blog/airbnb-house-rules-change-what-san-diego-owners-should-update) |
-| Thu Dec 31 | North Park visitor guide (30th Street, Balboa Park edge, breweries and food; verify hours on venue sites) | Guest | No | Planned |
+| Thu Dec 31 | North Park visitor guide (30th Street, Balboa Park edge, breweries and food; verify hours on venue sites) | Guest | No | Published (/blog/north-park-san-diego-visitor-guide) |
 | Mon Jan 4 | What the City Council's Dec 8 STRO amendments change for owners (only once sandiego.gov posts the adopted ordinance or council results; a second reading may still be pending). Fallback: AirDNA's 2027 outlook for San Diego, figures from AirDNA's own report only | Owner | No | Planned |
 | Thu Jan 7 | What to do if the power goes out during a San Diego vacation rental stay (SDG&E outage map and reporting from SDG&E's own pages; what the host team does; no homes or names) | Guest | No | Planned |
+| Mon Jan 11 | The 1099-MISC a San Diego owner gets from a property manager: what box 1 rent covers, why it is gross of fees, how it lines up with Schedule E (IRS instructions only, As-of line, not-advice line) | Owner | No | Planned |
 
 ## Backlog
 
 Starter ideas from `docs/seo-aeo-strategy.md` and gaps in the current Journal
 (heavy on case studies, light on guest content):
 
+- Guest (idea Dec 31, from a recurring ops issue, no names or homes): what to do if your door code does not work when you arrive at a vacation rental (call the host line, backup codes, why smart locks go offline when Wi-Fi drops, what the host team does). Needs nothing from Rich.
 - Scheduled Thu Jan 7 (idea Dec 27, from a recurring ops issue, no names or homes): what to do if the power goes out during a San Diego vacation rental stay (SDG&E outage map and reporting from SDG&E's own pages, what the host team does, what to expect). Needs nothing from Rich.
 - Owner: San Diego revenue benchmarks by neighborhood, 2026
 - Owner (idea Dec 29, from year-end owner statement emails, no names or figures): the 1099-MISC a San Diego owner gets from a property manager, what box 1 rent covers, why it is gross of fees, and how it lines up with Schedule E. IRS instructions only, As-of line, not-advice line. Good fit for mid-January. Needs nothing from Rich.
@@ -74,6 +76,7 @@ Starter ideas from `docs/seo-aeo-strategy.md` and gaps in the current Journal
 
 From a first look on Nov 8, 2026 (re-checked Nov 9):
 
+- Done Dec 31: the Point Loma visitor guide had one in-body inbound link (the Ocean Beach guide); the family guide's Cabrillo tide pools bullet now ends with one sentence linking it for hours, fee and tide timing (PR #151, local JSON checked against live first, all 28 blocks matched; preview check green). The post PR (#150) added an 800px card copy of its hero (homes/falcon-sitting-800.jpg) and a link to the new post from the dog guide. Inbound-link count after today: la-jolla-vs-pacific-beach, five design choices, cost segregation, material participation, remodel housing, El Niño, TOT filing, oversaturated, Vrbo Rate Match, Mission Beach Tier 4 and Airbnb house rules each have one in-body inbound Journal link. /reviews checked: no Journal passage where a link would help the reader, left as is. Note: interior-loft-great-room.jpg and interior-contemporary-living.jpg in the photo library look like 3D renders; not used as Cardo home photos.
 - Done Dec 30: the beach guide's after-rain paragraph (stay out of the water 72 hours) now ends with one sentence linking the rainy-day San Diego guide, timely with rain forecast this week (PR #149, local JSON checked against live first, all 23 paragraphs matched; preview check green). Live crawl of 67 sitemap URLs: all 200, one H1 each, titles and descriptions in range except the known /owners/management-fees (fee page, flagged) and /terms (off limits). Next candidates: the fake-booking post and the dog post have few in-body inbound links (the remodel-stay post's furnished-home section would fit the fake-booking link); /reviews (2 in-body inbound links, but its "2,000+" wording waits on Rich); Journal dateModified field (needs functions); /insurance-housing links once PR #110 merges. Still needs Rich: /owners 15% performance figures vs the "up to 32%" rule.
 - Done Dec 29: /concierge had two in-body inbound links and no Journal post linked it; the family adventures guide's "Where should families stay" answer now ends with one sentence linking it for on-request family gear delivery (PR #148, local JSON checked against live first, preview check green). Next candidates: /reviews (2 in-body inbound links); Journal dateModified field (needs functions); /insurance-housing links once PR #110 merges. Still needs Rich: /owners 15% performance figures vs the "up to 32%" rule.
 - Done Dec 28: /neighborhoods/carlsbad had no in-body inbound link; the STRO license post's "homes outside the City of San Diego" paragraph now links the Coronado, Del Mar, Encinitas and Carlsbad pages it names (PR #147, local JSON checked in sync with live first, preview check green). The post PR (#146) also added an 800px card copy of its hero (homes/nute-bedroom-800.jpg) and a link to the new post from the turnovers guide. Checked, not an issue: sandiego.org links in the Point Loma and Ocean Beach guides look like /neighborhoods/ paths but are external. Next candidates: /reviews and /concierge (2 in-body inbound links each); Journal dateModified field (needs functions); /insurance-housing links once PR #110 merges. Still needs Rich: /owners 15% performance figures vs the "up to 32%" rule.
